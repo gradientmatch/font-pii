@@ -1,0 +1,114 @@
+%% group: card
+%% main: card
+
+%% ---- development half ----
+
+=== card-01 | half=dev | way=label_before | country=US
+Please charge the balance to the same one as last time.
+Card number: {{card}}
+Thanks!
+
+=== card-02 | half=dev | way=label_before | country=CA
+Payment details for the hall rental
+Cardholder: {{name}}
+Credit Card #: {{card}}
+Amount: {{price}}
+
+=== card-03 | half=dev | way=label_before | country=US
+Ticket {{ticket_number}}: guest says she was billed twice. Visa {{card.visa}}, both charges on {{date}}.
+
+=== card-04 | half=dev | way=label_before | country=CA
+new mastercard {{card.mastercard}} pls update my autopay, old one got compromised
+
+=== card-05 | half=dev | way=sentence | country=US
+The charge on my statement is from a card I don't recognize, since the only number I have in my wallet is {{card}}, so which one did you bill?
+
+=== card-06 | half=dev | way=sentence | country=CA
+My Amex was reissued after the trip, so for the deposit on the cottage please run {{card.amex}} instead of the one you have.
+
+=== card-07 | half=dev | way=form_row | country=US
+| Cardholder name | Card number | Expires |
+|---|---|---|
+| {{name.upper}} | {{card}} | {{card_expiry}} |
+
+=== card-08 | half=dev | way=form_row | country=CA
+TYPE OF CARD        VISA
+ACCOUNT NUMBER      {{card.visa}}
+SECURITY CODE       {{cvv}}
+POSTAL CODE         {{postal}}
+
+=== card-09 | half=dev | way=key_value | country=US
+{"payment_method": "card", "number": "{{card}}", "billing_zip": "{{zip}}", "amount": "{{price}}"}
+
+=== card-10 | half=dev | way=key_value | country=CA
+txn_date,card_number,merchant,amount
+{{date.iso}},{{card}},"{{org}}","{{price}}"
+
+=== card-11 | half=dev | way=label_after | country=US
+{{card.discover}}
+that's the Discover card for the groceries, don't put anything else on it
+
+=== card-12 | half=dev | way=no_label | country=CA
+ok here
+{{card}}
+{{card_expiry}}
+{{name.upper}}
+
+%% ---- test half ----
+
+=== card-13 | half=test | way=label_before | country=US
+RECURRING DONATION SIGN-UP
+Name: {{name}}
+Email: {{email}}
+CC: {{card}}
+Monthly gift: {{price}}
+
+=== card-14 | half=test | way=label_before | country=CA
+Front desk note, room deposit. Card on file: {{card}}. Release the hold at checkout.
+
+=== card-15 | half=test | way=label_before | country=US
+Order {{order_number}} payment failed.
+Declined card: {{card#1}}
+Reason: insufficient funds
+
+=== card-16 | half=test | way=label_before | country=CA
+Lost card report
+Debit/credit card no.: {{card}}
+Last used: {{date}} at {{time}}
+Reported by: {{name}}
+
+=== card-17 | half=test | way=sentence | country=US
+Mom, if the pharmacy asks, you can use my credit card, it's {{card}}, but please only for the prescriptions.
+
+=== card-18 | half=test | way=sentence | country=CA
+The kiosk froze halfway through, and now I can see two pending charges of {{price}} on my Visa {{card.visa}} even though I only got one ticket.
+
+=== card-19 | half=test | way=form_row | country=US
+Method          Card no.                  Amount
+Mastercard      {{card.mastercard}}       {{price}}
+
+=== card-20 | half=test | way=form_row | country=CA
+| Field | Entry |
+|---|---|
+| Parent or guardian | {{name}} |
+| Payment card | {{card}} |
+| Camp session fee | {{price}} |
+
+=== card-21 | half=test | way=key_value | country=US
+gateway_response=approved pan={{card}} auth_ref={{order_number.hard}} ts={{time}}
+
+=== card-22 | half=test | way=key_value | country=CA
+{
+  "rider": "{{name}}",
+  "cardNumber": "{{card}}",
+  "fare": "{{price}}",
+  "plate": "{{plate}}"
+}
+
+=== card-23 | half=test | way=label_after | country=US
+{{card.amex}}
+(corporate card, travel only)
+
+=== card-24 | half=test | way=no_label | country=CA
+use this one for the pizza
+{{card}}

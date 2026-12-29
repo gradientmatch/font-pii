@@ -1,0 +1,108 @@
+%% group: licence_ca
+%% main: licence, licence_ca
+
+%% ---- development half ----
+
+=== licence_ca-01 | half=dev | way=label_before | country=CA | region=ON
+Accident benefits claim
+Claimant: {{name}}
+Driver's Licence Number: {{licence}}
+Date of loss: {{date.iso}}
+
+=== licence_ca-02 | half=dev | way=label_before | country=CA | region=BC
+hi, booking the moving truck for {{date}}. my DL is {{licence}}, do you need a credit card too?
+
+=== licence_ca-03 | half=dev | way=label_before | country=CA | region=AB
+Operator's licence no. {{licence}} checked at counter. Deposit {{price}} taken on card.
+
+=== licence_ca-04 | half=dev | way=label_before | country=CA | region=QC
+Dossier {{ticket_number}}
+Permis de conduire / Licence #: {{licence}}
+Née le / DOB: {{birth_date.adult.iso}}
+
+=== licence_ca-05 | half=dev | way=sentence | country=CA | region=ON
+When I tried to dispute the ticket online, the form would not take my licence, although I typed {{licence}} exactly as it appears on the card.
+
+=== licence_ca-06 | half=dev | way=sentence | country=CA | region=NS
+My driver's licence was in the wallet that got taken, so please put a note on {{licence}} in case somebody tries to use it.
+
+=== licence_ca-07 | half=dev | way=form_row | country=CA | region=ON
+| Name of driver | Licence no. | Class | Years licensed |
+|---|---|---|---|
+| {{name}} | {{licence}} | G | 9 |
+
+=== licence_ca-08 | half=dev | way=form_row | country=CA | region=AB
+SURNAME, GIVEN NAME     {{name.lastfirst}}
+ADDRESS                 {{address}}, {{city}} {{region}}  {{postal}}
+OPERATOR LICENCE        {{licence}}
+UNIT                    {{model_number}}
+
+=== licence_ca-09 | half=dev | way=key_value | country=CA | region=BC
+{"member": "{{member_id}}", "driversLicence": "{{licence}}", "province": "{{licence_region}}", "carshare": "approved"}
+
+=== licence_ca-10 | half=dev | way=key_value | country=CA | region=ON
+driver,licence,plate,hired
+{{name}},{{licence}},{{plate}},{{date.iso}}
+
+=== licence_ca-11 | half=dev | way=label_after | country=CA | region=SK
+{{licence}}
+that's the licence number, expiry is {{date.month_day_year}}
+
+=== licence_ca-12 | half=dev | way=no_label | country=CA | region=ON
+here, copied it off the card
+{{licence}}
+talk soon
+
+%% ---- test half ----
+
+=== licence_ca-13 | half=test | way=label_before | country=CA | region=BC
+Collision report exchange, claim {{invoice_number}}
+Other party: {{name}}
+BCDL: {{licence}}
+Plate: {{plate}}
+Phone: {{phone}}
+
+=== licence_ca-14 | half=test | way=label_before | country=CA | region=ON
+Test drive waiver signed {{date.short}}. Lic. # {{licence}}. Stock no. {{part_number}}.
+
+=== licence_ca-15 | half=test | way=label_before | country=CA | region=QC
+Bonjour, numéro de permis: {{licence}} - I need it added to the lease before {{date.ordinal}}, merci
+
+=== licence_ca-16 | half=test | way=label_before | country=CA | region=NB
+School bus driver file: {{name}}. Licence number {{licence}}, medical due {{year}}.
+
+=== licence_ca-17 | half=test | way=sentence | country=CA | region=AB
+The registry agent told me there is already an outstanding fine attached to licence {{licence}}, and I have no idea where it came from.
+
+=== licence_ca-18 | half=test | way=sentence | country=CA | region=ON
+For the insurance to cover my roommate, the broker wants a driver's licence number, and here it is: {{licence}}, issued after the road test last fall.
+
+=== licence_ca-19 | half=test | way=form_row | country=CA | region=NL
+Instructor             Student           Student licence
+{{name#2}}         {{name}}      {{licence}}
+
+=== licence_ca-20 | half=test | way=form_row | country=CA | region=ON
+| Policy | {{order_number.hard}} |
+| Principal operator | {{name}} |
+| Driver licence | {{licence}} |
+| Annual premium | {{price}} |
+
+=== licence_ca-21 | half=test | way=key_value | country=CA | region=AB
+licence_lookup status=200 dl={{licence}} requester={{username}} ip={{ipv4}}
+
+=== licence_ca-22 | half=test | way=key_value | country=CA | region=BC
+{
+  "applicant": "{{name}}",
+  "licenceNumber": "{{licence}}",
+  "licenceClass": "5",
+  "dob": "{{birth_date.adult.iso}}"
+}
+
+=== licence_ca-23 | half=test | way=label_after | country=CA | region=NL
+{{licence}}
+(driver's licence, the new one that came in the mail)
+
+=== licence_ca-24 | half=test | way=no_label | country=CA | region=BC
+ok this is it
+{{licence}}
+tell me if the pic didnt go through

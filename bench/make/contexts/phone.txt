@@ -1,0 +1,105 @@
+%% group: phone
+%% main: phone, phone_us, phone_ca
+
+%% ---- development half ----
+
+=== phone-01 | half=dev | way=label_before | country=US
+Missed call for you this morning.
+Callback number: {{phone}}
+
+=== phone-02 | half=dev | way=label_before | country=CA
+Contact: {{name}}
+Cell: {{phone}}
+Email: {{email}}
+Best time: after {{time}}
+
+=== phone-03 | half=dev | way=label_before | country=US
+Ticket {{ticket_number}} - customer can't log in. Phone: {{phone}}
+
+=== phone-04 | half=dev | way=label_before | country=CA
+Thanks for your message, I am away until {{date}}.
+Urgent line: {{phone}}
+
+=== phone-05 | half=dev | way=sentence | country=US
+I tried the number you gave me and nobody picked up, so just call me back whenever you can on {{phone}}.
+
+=== phone-06 | half=dev | way=sentence | country=CA
+Our plumber changed phones last week and now only answers {{phone}}, so please use that one.
+
+=== phone-07 | half=dev | way=form_row | country=US
+| Name | Department | Telephone |
+|---|---|---|
+| {{name}} | Receiving | {{phone}} |
+
+=== phone-08 | half=dev | way=form_row | country=CA
+SHIP TO     {{name}}
+            {{address}}
+            {{city}} {{region}}  {{postal}}
+TEL         {{phone}}
+TRACKING    {{tracking_number}}
+
+=== phone-09 | half=dev | way=key_value | country=US
+{"order": "{{order_number}}", "contact_phone": "{{phone}}", "total": "{{price}}"}
+
+=== phone-10 | half=dev | way=key_value | country=CA
+event=sms_queued to={{phone}} template=reminder attempt=1
+
+=== phone-11 | half=dev | way=label_after | country=US
+{{phone}} (mobile)
+{{phone}} (home)
+
+=== phone-12 | half=dev | way=no_label | country=CA
+{{name}}
+{{title#2}} {{name.last#2}}'s assistant
+{{phone}}
+
+%% ---- test half ----
+
+=== phone-13 | half=test | way=label_before | country=US
+Emergency contact: {{name}}, phone {{phone}}
+
+=== phone-14 | half=test | way=label_before | country=CA
+FAX TRANSMISSION
+To fax: {{phone}}
+Pages: 3
+Re: invoice {{invoice_number}}
+
+=== phone-15 | half=test | way=label_before | country=US
+hey, me again, new number: {{phone}}
+
+=== phone-16 | half=test | way=label_before | country=CA
+Voicemail left at {{time}}
+Callback number: {{phone}}
+
+=== phone-17 | half=test | way=sentence | country=US
+You can reach the front desk by phone any weekday, and after hours my own line, {{phone}}, rings straight through to me.
+
+=== phone-18 | half=test | way=sentence | country=CA
+If the delivery driver gets lost on the way, have them text my partner, who will be at home all day with the phone on, at {{phone}}.
+
+=== phone-19 | half=test | way=form_row | country=US
+Passenger            Flight      Contact number
+{{name.upper}}    {{flight_number}}    {{phone}}
+
+=== phone-20 | half=test | way=form_row | country=CA
+| Daytime phone | {{phone}} |
+| Mailing address | {{address}}, {{city}}, {{region}} {{postal}} |
+| Member number | {{member_id}} |
+
+=== phone-21 | half=test | way=key_value | country=US
+first_name,last_name,phone,signup_year
+{{name.first}},{{name.last}},{{phone}},{{year}}
+
+=== phone-22 | half=test | way=key_value | country=CA
+{
+  "lead": {"name": "{{name}}", "phone": "{{phone}}"},
+  "product": "{{model_number}}"
+}
+
+=== phone-23 | half=test | way=label_after | country=US
+{{phone}}
+That's my work phone, the one I actually check.
+
+=== phone-24 | half=test | way=no_label | country=CA
+running 10 min behind
+{{phone}} if you need me

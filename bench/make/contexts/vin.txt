@@ -1,0 +1,121 @@
+%% group: vin
+%% main: vin
+
+%% ---- development half ----
+
+=== vin-01 | half=dev | way=label_before | country=US
+Hi, I need an insurance quote for a used pickup I'm looking at.
+VIN: {{vin}}
+Asking price is {{price}}.
+
+=== vin-02 | half=dev | way=label_before | country=CA
+WORK ORDER {{invoice_number}}
+Customer: {{name}}
+Tel: {{phone}}
+VIN# {{vin}}
+Odometer: 142,380 km
+Complaint: grinding noise when braking
+
+=== vin-03 | half=dev | way=label_before | country=US
+Safety recall notice. Our records show you own the vehicle below.
+Vehicle Identification Number: {{vin}}
+Recall campaign: {{part_number}}
+
+=== vin-04 | half=dev | way=label_before | country=CA
+parts counter - need front struts, vin is {{vin}}, {{year}} model
+
+=== vin-05 | half=dev | way=sentence | country=US
+The title came back from the county with a typo, because the VIN on the truck's door sticker reads {{vin}} and the paper does not.
+
+=== vin-06 | half=dev | way=sentence | country=CA
+Before I send the deposit, can you run a lien check on {{vin}}? That's the VIN the seller texted me.
+
+=== vin-07 | half=dev | way=form_row | country=US
+BILL OF SALE
+Seller            {{name#1}}
+Buyer             {{name#2}}
+Year              {{year}}
+VIN               {{vin}}
+Sale price        {{price}}
+
+=== vin-08 | half=dev | way=form_row | country=CA
+| Unit | Serial / VIN | Next service |
+|---|---|---|
+| {{part_number}} | {{vin}} | {{date}} |
+| {{part_number}} | {{vin}} | {{date}} |
+
+=== vin-09 | half=dev | way=key_value | country=US
+{"claim": "{{ticket_number}}", "vehicle": {"vin": "{{vin}}", "modelYear": "{{year}}"}, "estimate": "{{amount}}"}
+
+=== vin-10 | half=dev | way=key_value | country=CA
+stock_no,vin,list_price
+{{part_number}},{{vin}},"{{price}}"
+
+=== vin-11 | half=dev | way=label_after | country=US
+{{vin}}
+that's the vin, copied from the little plate by the windshield
+
+=== vin-12 | half=dev | way=no_label | country=CA
+is this the one you sold in the spring?
+{{vin}}
+
+%% ---- test half ----
+
+=== vin-13 | half=test | way=label_before | country=CA
+Permit application
+Owner: {{name}}
+Address: {{address}}, {{city}}, {{region}} {{postal}}
+Vehicle ident. no.: {{vin}}
+
+=== vin-14 | half=test | way=label_before | country=US
+TOW RECEIPT {{order_number.hard}}
+Picked up {{date}} {{time}}
+Veh ID: {{vin}}
+Storage per day: {{price}}
+
+=== vin-15 | half=test | way=label_before | country=CA
+Subject: windshield claim {{ticket_number}}
+
+Policy holder {{name}}, VIN {{vin}}. Glass shop is booked for {{date}}.
+
+=== vin-16 | half=test | way=label_before | country=US
+Emissions test result: PASS
+V.I.N. {{vin}}
+Station {{business_number}}
+
+=== vin-17 | half=test | way=sentence | country=CA
+When I tried to register the trailer they said the serial number {{vin}} is already on file under a previous owner.
+
+=== vin-18 | half=test | way=sentence | country=US
+My mechanic wants the full vehicle identification number before ordering the sensor, so here it is, {{vin}}, straight off the registration.
+
+=== vin-19 | half=test | way=form_row | country=US
+Lot    Yr      VIN                  Winning bid
+{{model_number}}    {{year}}    {{vin}}    {{price}}
+
+=== vin-20 | half=test | way=form_row | country=CA
+| Field | Entry |
+|---|---|
+| Lessee | {{name.upper}} |
+| Vehicle Identification No. (VIN) | {{vin}} |
+| Monthly payment | {{amount}} |
+| Lease end | {{date}} |
+
+=== vin-21 | half=test | way=key_value | country=CA
+telematics ping vehicle={{vin}} speed=0 fw={{version}}
+
+=== vin-22 | half=test | way=key_value | country=US
+{
+  "driver": "{{name}}",
+  "vehicleVin": "{{vin}}",
+  "plate": "{{plate}}"
+}
+
+=== vin-23 | half=test | way=label_after | country=CA
+Sending this for the warranty file:
+{{vin}} (VIN)
+
+=== vin-24 | half=test | way=no_label | country=US
+ok got under the hood and found it stamped there
+{{vin}}
+does that match yours?

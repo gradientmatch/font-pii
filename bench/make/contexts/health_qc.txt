@@ -1,0 +1,117 @@
+%% group: health_qc
+%% main: health_qc
+
+%% ---- development half ----
+
+=== health_qc-01 | half=dev | way=label_before | country=CA | region=QC
+Hello, I am trying to register with a family doctor.
+Name: {{name.full}}
+RAMQ: {{health_qc}}
+I moved to {{city}} in the spring.
+
+=== health_qc-02 | half=dev | way=label_before | country=CA | region=QC
+NAM: {{health_qc}}
+Rx renewal requested, patient will pick up after {{time}}.
+
+=== health_qc-03 | half=dev | way=label_before | country=CA | region=QC
+ADMISSION NOTE
+Patient: {{name.lastfirst}}
+DOB: {{birth_date.iso}}
+Health Insurance Number: {{health_qc}}
+Chart: {{mrn}}
+Next of kin phone: {{phone}}
+
+=== health_qc-04 | half=dev | way=label_before | country=CA | region=QC
+hi its {{name.first}}, the dentist wants my medicare # and i gave the old one by mistake. new card: {{health_qc}}
+
+=== health_qc-05 | half=dev | way=sentence | country=CA | region=QC
+The CLSC could not find my appointment until I spelled out the health card number, {{health_qc}}, a second time.
+
+=== health_qc-06 | half=dev | way=sentence | country=CA | region=QC
+My daughter's sun card arrived in the mail yesterday, and I copied {{health_qc}} onto the daycare sheet before putting it in my wallet.
+
+=== health_qc-07 | half=dev | way=form_row | country=CA | region=QC
+Participant              RAMQ number        Emergency phone
+{{name}}         {{health_qc}}       {{phone}}
+
+=== health_qc-08 | half=dev | way=form_row | country=CA | region=QC
+| Field | Response |
+|---|---|
+| Surname, given name | {{name.lastfirst}} |
+| Health insurance card no. | {{health_qc}} |
+| Card expiry | {{date}} |
+| Home address | {{address}}, {{city}} {{region}} {{postal}} |
+
+=== health_qc-09 | half=dev | way=key_value | country=CA | region=QC
+{"patient": {"nam": "{{health_qc}}", "dob": "{{birth_date.iso}}"}, "build": "{{version}}"}
+
+=== health_qc-10 | half=dev | way=key_value | country=CA | region=QC
+last_name,first_name,ramq,visit_date
+{{name.last}},{{name.first}},{{health_qc}},{{date.iso}}
+
+=== health_qc-11 | half=dev | way=label_after | country=CA | region=QC
+{{health_qc}}
+that's the RAMQ number for {{name.first}}, expiry is on the front if you need it
+
+=== health_qc-12 | half=dev | way=no_label | country=CA | region=QC
+ok sending it now
+{{health_qc}}
+tell me if its blurry
+
+%% ---- test half ----
+
+=== health_qc-13 | half=test | way=label_before | country=CA | region=QC
+Travel insurance claim {{invoice_number}}
+Insured: {{name}}
+Provincial plan (RAMQ) number: {{health_qc}}
+Expense abroad: {{price}}
+
+=== health_qc-14 | half=test | way=label_before | country=CA | region=QC
+Camp registration for {{name}}. Medicare no.: {{health_qc}}. Allergies: none that we know of.
+
+=== health_qc-15 | half=test | way=label_before | country=CA | region=QC
+Triage {{time}}
+QC health card {{health_qc}}
+c/o chest tightness since supper
+Waiting room B
+
+=== health_qc-16 | half=test | way=label_before | country=CA | region=QC
+From: front desk
+Please correct the file for {{title}} {{name.last}}. Right health insurance no.: {{health_qc}} (the last two digits were swapped).
+
+=== health_qc-17 | half=test | way=sentence | country=CA | region=QC
+I lost my wallet on the metro, so could you tell me whether anyone has used my health insurance number {{health_qc}} at your pharmacy since Friday?
+
+=== health_qc-18 | half=test | way=sentence | country=CA | region=QC
+Since the hospital card printer was down, the clerk wrote {{health_qc}} from my RAMQ card by hand on every label.
+
+=== health_qc-19 | half=test | way=form_row | country=CA | region=QC
+PRENOM / FIRST NAME         {{name.first}}
+NOM / LAST NAME             {{name.last}}
+NO D'ASSURANCE MALADIE      {{health_qc}}
+TEL.                        {{phone}}
+
+=== health_qc-20 | half=test | way=form_row | country=CA | region=QC
+| Time | Patient | NAM | Reason |
+|---|---|---|---|
+| {{time}} | {{name.lastfirst}} | {{health_qc}} | follow-up |
+
+=== health_qc-21 | half=test | way=key_value | country=CA | region=QC
+lookup status=ok ramq={{health_qc}} client={{ipv4}} api={{version}}
+
+=== health_qc-22 | half=test | way=key_value | country=CA | region=QC
+{
+  "firstName": "{{name.first}}",
+  "lastName": "{{name.last}}",
+  "healthInsuranceNumber": "{{health_qc}}",
+  "email": "{{email}}"
+}
+
+=== health_qc-23 | half=test | way=label_after | country=CA | region=QC
+{{name.upper}}
+{{health_qc}}
+^ as it reads on the Quebec health card (photo didn't upload)
+
+=== health_qc-24 | half=test | way=no_label | country=CA | region=QC
+{{health_qc}}
+is that the one you wanted? i'm in the car

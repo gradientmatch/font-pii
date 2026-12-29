@@ -1,0 +1,117 @@
+%% group: address_ca
+%% main: address_ca, address
+
+%% ---- development half ----
+
+=== address_ca-01 | half=dev | way=label_before | country=CA
+Hello, could you mail the T4 to me instead? My address is changing.
+Address: {{address}}, {{city}}, {{region}} {{postal}}
+
+=== address_ca-02 | half=dev | way=label_before | country=CA
+Civic address: {{address}}
+Municipality: {{city}}
+Province: {{region_name}}
+Roll number: {{order_number.hard}}
+
+=== address_ca-03 | half=dev | way=label_before | country=CA
+Snow removal contract {{invoice_number}}
+Client address: {{address}}, {{city}}
+Season total: {{price}} plus tax
+
+=== address_ca-04 | half=dev | way=label_before | country=CA
+Deliver to: {{name}}
+{{address}}
+{{city}} {{region}}  {{postal}}
+Buzz code at the door, call {{phone}} if it doesn't work.
+
+=== address_ca-05 | half=dev | way=sentence | country=CA
+My lease and my phone bill both show {{address}}, so the school board should accept that as proof that we moved in the spring.
+
+=== address_ca-06 | half=dev | way=sentence | country=CA
+Hydro says the account for {{address}} in {{city}} has had no meter reading in months, which is probably why my bill jumped to {{price}}.
+
+=== address_ca-07 | half=dev | way=form_row | country=CA
+| Voter | Residential address | Poll |
+|---|---|---|
+| {{name.lastfirst}} | {{address}} | {{model_number}} |
+
+=== address_ca-08 | half=dev | way=form_row | country=CA
+STUDENT            {{name}}
+STREET ADDRESS     {{address}}
+CITY / PROV        {{city}}, {{region}}
+POSTAL CODE        {{postal}}
+STUDENT NO.        {{student_id}}
+
+=== address_ca-09 | half=dev | way=key_value | country=CA
+{"recipient": "{{name}}", "addressLine1": "{{address}}", "city": "{{city}}", "province": "{{region}}", "weight": "{{measurement.weight}}"}
+
+=== address_ca-10 | half=dev | way=key_value | country=CA
+ref,street,city,prov,postal
+{{ticket_number}},"{{address}}",{{city}},{{region}},{{postal}}
+
+=== address_ca-11 | half=dev | way=label_after | country=CA
+{{address}}, {{city}} {{region}}
+^ new home address, effective the first of the month
+
+=== address_ca-12 | half=dev | way=no_label | country=CA
+{{name.first}} finally sent it
+{{address}}
+put it in your contacts before you lose it again
+
+%% ---- test half ----
+
+=== address_ca-13 | half=test | way=label_before | country=CA
+CHANGE OF ADDRESS NOTICE
+Client: {{name}}
+Previous address: {{address#2}}, {{city#2}}, {{region#2}} {{postal#2}}
+New address: {{address}}, {{city}}, {{region}} {{postal}}
+
+=== address_ca-14 | half=test | way=label_before | country=CA
+ambulance dispatched {{time}}
+Caller address: {{address}}, {{city}}
+Caller reports a fall on the front steps.
+
+=== address_ca-15 | half=test | way=label_before | country=CA
+hi its {{name.first}}, my addy: {{address}} for the cheque, the old one is no good anymore
+
+=== address_ca-16 | half=test | way=label_before | country=CA
+Policyholder address: {{address}}
+{{city}}, {{region_name}}  {{postal}}
+Annual premium: {{price}}
+
+=== address_ca-17 | half=test | way=sentence | country=CA
+For the carpool list you can put us down as {{address}}, and I can have the kids ready by {{time}}.
+
+=== address_ca-18 | half=test | way=sentence | country=CA
+The parking permit for the vehicle registered to {{address.street}} has lapsed, and a fine of {{price}} has been issued.
+
+=== address_ca-19 | half=test | way=form_row | country=CA
+Member                  Mailing address                      Renewal
+{{name}}           {{address}}              {{date.iso}}
+
+=== address_ca-20 | half=test | way=form_row | country=CA
+| Field | Value |
+|---|---|
+| Employee number | {{employee_id}} |
+| Home address | {{address}}, {{city}}, {{region}} {{postal}} |
+| Emergency phone | {{phone}} |
+
+=== address_ca-21 | half=test | way=key_value | country=CA
+label_printed to="{{address}}" city="{{city}}" tracking={{tracking_number}}
+
+=== address_ca-22 | half=test | way=key_value | country=CA
+{
+  "host": "{{name}}",
+  "listingAddress": "{{address}}",
+  "city": "{{city}}",
+  "nightlyRate": "{{price}}"
+}
+
+=== address_ca-23 | half=test | way=label_after | country=CA
+{{address}}
+That is what the furnace warranty is still registered under. We have moved since.
+
+=== address_ca-24 | half=test | way=no_label | country=CA
+{{name}}
+{{address}}
+{{city}} {{region}}  {{postal}}

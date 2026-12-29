@@ -1,0 +1,115 @@
+%% group: customer_id
+%% main: customer_id
+
+%% ---- development half ----
+
+=== customer_id-01 | half=dev | way=label_before | country=US
+Customer #: {{customer_id}}
+Service address: {{address}}
+{{city}}, {{region}} {{zip}}
+Amount due: {{price}}
+Due date: {{date}}
+
+=== customer_id-02 | half=dev | way=label_before | country=CA
+Hi there, my internet has been dropping every evening since {{date}}. Account no. {{customer_id}}, can someone take a look?
+
+=== customer_id-03 | half=dev | way=label_before | country=US
+Called re: double charge on invoice {{invoice_number}}. Verified caller. CUST ID {{customer_id}}. Refund of {{amount}} approved.
+
+=== customer_id-04 | half=dev | way=label_before | country=CA
+Thank you for shopping with us!
+Loyalty customer no: {{customer_id}}
+Receipt {{order_number}}
+Total {{price}}
+
+=== customer_id-05 | half=dev | way=sentence | country=US
+I've been a customer for years and my account number is still {{customer_id}}, so I don't see why the website says it can't find me.
+
+=== customer_id-06 | half=dev | way=sentence | country=CA
+When you phone about your hydro bill, please have your customer number ready; yours is {{customer_id}} and the agent will ask for it first.
+
+=== customer_id-07 | half=dev | way=form_row | country=US
+| Client ID | Client name | Balance |
+|---|---|---|
+| {{customer_id}} | {{name.lastfirst}} | {{amount}} |
+
+=== customer_id-08 | half=dev | way=form_row | country=CA
+ACCOUNT HOLDER       {{name.upper}}
+CUSTOMER NUMBER      {{customer_id}}
+BILLING PERIOD END   {{date.dd_mon_yyyy}}
+TOTAL OWING          {{amount}}
+
+=== customer_id-09 | half=dev | way=key_value | country=US
+{"customerId": "{{customer_id}}", "plan": "annual", "renewsOn": "{{date.iso}}", "appVersion": "{{version}}"}
+
+=== customer_id-10 | half=dev | way=key_value | country=CA
+customer_no,email,last_order
+{{customer_id}},{{email}},{{order_number}}
+
+=== customer_id-11 | half=dev | way=label_after | country=US
+{{customer_id}}
+^ that's the account # printed at the top of my statement
+
+=== customer_id-12 | half=dev | way=no_label | country=CA
+sure, it's {{customer_id}}
+lmk if you can see it on your end
+
+%% ---- test half ----
+
+=== customer_id-13 | half=test | way=label_before | country=CA
+Re: cancellation request
+Client number: {{customer_id}}
+Please stop the monthly delivery effective {{date}}.
+Thank you,
+{{name}}
+
+=== customer_id-14 | half=test | way=label_before | country=US
+pls update the ship-to on acct# {{customer_id}} before order {{order_number}} goes out
+
+=== customer_id-15 | half=test | way=label_before | country=CA
+Warranty registration
+Model: {{model_number}}
+Customer reference: {{customer_id}}
+Purchased: {{date}}
+
+=== customer_id-16 | half=test | way=label_before | country=US
+Your subscriber ID: {{customer_id}}
+Keep this letter. You will need it to activate your equipment.
+
+=== customer_id-17 | half=test | way=sentence | country=CA
+The teller told me our client card was set up under {{customer_id}}, which is not the same client number that appears on the letter we got at home.
+
+=== customer_id-18 | half=test | way=sentence | country=US
+If you're looking up our water account, try {{customer_id}} first, and if nothing comes up search by the street address, {{address}}.
+
+=== customer_id-19 | half=test | way=form_row | country=CA
+Cust. No.      Contact               Phone
+{{customer_id}}     {{name}}        {{phone}}
+
+=== customer_id-20 | half=test | way=form_row | country=US
+| Field | Value |
+|---|---|
+| Account ID | {{customer_id}} |
+| Primary email | {{email}} |
+| Open tickets | {{ticket_number}} |
+
+=== customer_id-21 | half=test | way=key_value | country=CA
+billing.sync status=ok cust_id={{customer_id}} invoice={{invoice_number}} worker={{version}}
+
+=== customer_id-22 | half=test | way=key_value | country=US
+{
+  "account": {
+    "number": "{{customer_id}}",
+    "holder": "{{name}}",
+    "autopay": false
+  }
+}
+
+=== customer_id-23 | half=test | way=label_after | country=CA
+The one you want is on the line below the heading:
+CUSTOMER ID
+{{customer_id}}
+
+=== customer_id-24 | half=test | way=no_label | country=US
+{{name}} - {{customer_id}}
+wants a call back after {{time}}

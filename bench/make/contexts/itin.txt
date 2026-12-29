@@ -1,0 +1,111 @@
+%% group: itin
+%% main: itin
+
+%% ---- development half ----
+
+=== itin-01 | half=dev | way=label_before | country=US
+Hi, my ITIN letter finally arrived from the IRS. ITIN: {{itin}}. Can you amend last year's return?
+
+=== itin-02 | half=dev | way=label_before | country=US
+TAX PREP INTAKE
+Client: {{name}}
+Taxpayer ID (ITIN): {{itin}}
+Spouse: {{name#2}}
+Filing: married, joint
+
+=== itin-03 | half=dev | way=label_before | country=US
+Payer requests a new W-9 from you. Tax ID on file: {{itin}}. Invoice {{invoice_number}} is on hold until it is confirmed.
+
+=== itin-04 | half=dev | way=label_before | country=US
+note from front desk - client doesn't have a social, use ITIN {{itin}} for the account
+
+=== itin-05 | half=dev | way=sentence | country=US
+I can't get a Social Security number on my visa, so the university told me to file with the taxpayer number {{itin}} instead.
+
+=== itin-06 | half=dev | way=sentence | country=US
+My ITIN expired because I didn't use it for three years, and I need to know whether {{itin}} can be renewed or if I get a different one.
+
+=== itin-07 | half=dev | way=form_row | country=US
+| Partner | ITIN | Share of profit |
+|---|---|---|
+| {{name}} | {{itin}} | {{amount}} |
+
+=== itin-08 | half=dev | way=form_row | country=US
+Your first name and middle initial    {{name.middle}}
+Your taxpayer identification number   {{itin}}
+Home address                          {{address}}
+City, state, ZIP                      {{city}}, {{region}} {{zip}}
+
+=== itin-09 | half=dev | way=key_value | country=US
+{"vendor": "{{org}}", "owner_itin": "{{itin}}", "1099_required": true, "paid_ytd": "{{amount}}"}
+
+=== itin-10 | half=dev | way=key_value | country=US
+client_ref,tin_type,tin,tax_year
+{{customer_id}},ITIN,{{itin}},{{year}}
+
+=== itin-11 | half=dev | way=label_after | country=US
+{{itin}}
+Individual Taxpayer Identification Number, assigned {{date.month_day_year}}
+
+=== itin-12 | half=dev | way=no_label | country=US
+found the IRS letter. it says
+{{itin}}
+is that the one you wanted?
+
+%% ---- test half ----
+
+=== itin-13 | half=test | way=label_before | country=US
+Form W-7 status: approved
+Assigned number: ITIN {{itin}}
+Notice date: {{date.slashes}}
+
+=== itin-14 | half=test | way=label_before | country=US
+Bank onboarding - non-resident applicant. TIN: {{itin}}. Canadian passport on file: {{passport_ca}}.
+
+=== itin-15 | half=test | way=label_before | country=US
+Good morning! For the dependent credit, my son's ITIN is {{itin}} and mine you already have.
+
+=== itin-16 | half=test | way=label_before | country=US
+1099-NEC CORRECTION
+Recipient: {{name}}
+Recipient's TIN: {{itin}}
+Box 1: {{price}}
+Acct: {{order_number.hard}}
+
+=== itin-17 | half=test | way=sentence | country=US
+The credit union said they will accept an individual taxpayer number to open the savings account, so I brought the notice showing {{itin}} and my lease.
+
+=== itin-18 | half=test | way=sentence | country=US
+Someone at the tax clinic typed my ITIN wrong, it should read {{itin}}, and the refund of {{price}} is stuck because of it.
+
+=== itin-19 | half=test | way=form_row | country=US
+Household member         Born          ITIN
+{{name}}              {{birth_date.slashes}}     {{itin}}
+
+=== itin-20 | half=test | way=form_row | country=US
+| Field | Value |
+| --- | --- |
+| Borrower | {{name.upper}} |
+| ID type | ITIN |
+| ID number | {{itin}} |
+| Loan officer | {{name#2}} |
+
+=== itin-21 | half=test | way=key_value | country=US
+tin_match status=mismatch itin={{itin}} request={{ticket_number}} retry_after={{time}}
+
+=== itin-22 | half=test | way=key_value | country=US
+{
+  "taxpayer": "{{name}}",
+  "individualTaxpayerId": "{{itin}}",
+  "preparerEmail": "{{email#2}}",
+  "softwareVersion": "{{version}}"
+}
+
+=== itin-23 | half=test | way=label_after | country=US
+here's the number
+{{itin}} <- ITIN, not a social, please don't put it in the SSN box
+
+=== itin-24 | half=test | way=no_label | country=US
+sorry took me a while to dig this out
+{{itin}}
+let me know if it goes through

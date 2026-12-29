@@ -1,0 +1,111 @@
+%% group: birth_date
+%% main: birth_date
+
+%% ---- development half ----
+
+=== birth_date-01 | half=dev | way=label_before | country=US
+Patient: {{name.lastfirst}}
+DOB: {{birth_date.slashes}}
+Allergies: penicillin
+Next visit: {{date.slashes}}
+
+=== birth_date-02 | half=dev | way=label_before | country=CA
+Date of birth: {{birth_date.iso}}
+Postal code: {{postal}}
+Those are the two things the pharmacy asks for when you call.
+
+=== birth_date-03 | half=dev | way=label_before | country=US
+my bday is {{birth_date.month_day_year}} if thats what ur asking for, same one thats on the account
+
+=== birth_date-04 | half=dev | way=label_before | country=CA
+Benefits enrolment - dependant added
+Child: {{name}}
+Birthdate: {{birth_date.day_month_year}}
+Coverage starts {{date.day_month_year}}
+
+=== birth_date-05 | half=dev | way=sentence | country=US
+I was born on {{birth_date.ordinal}}, which makes the age on my account wrong by ten years.
+
+=== birth_date-06 | half=dev | way=sentence | country=CA
+Please correct the membership for both of our kids: the twins share a birthday, {{birth_date.mon_day_year}}, and one of them is listed a day off.
+
+=== birth_date-07 | half=dev | way=form_row | country=US
+| Member | Date of Birth | Locker |
+|---|---|---|
+| {{name}} | {{birth_date.short}} | 17 |
+
+=== birth_date-08 | half=dev | way=form_row | country=CA
+SURNAME            {{name.last}}
+GIVEN NAMES        {{name.first}}
+D.O.B. (Y/M/D)     {{birth_date.iso}}
+FILE NO.           {{invoice_number}}
+
+=== birth_date-09 | half=dev | way=key_value | country=US
+{"user": "{{username}}", "date_of_birth": "{{birth_date.iso}}", "age_verified": true, "app_version": "{{version}}"}
+
+=== birth_date-10 | half=dev | way=key_value | country=CA
+id,first_name,dob,joined
+{{member_id}},{{name.first}},{{birth_date.iso}},{{date.iso}}
+
+=== birth_date-11 | half=dev | way=label_after | country=US
+{{birth_date.slashes}}
+(date of birth, as on the birth certificate)
+
+=== birth_date-12 | half=dev | way=no_label | country=CA
+{{name}}
+{{birth_date.dd_mon_yyyy}}
+{{phone}}
+
+%% ---- test half ----
+
+=== birth_date-13 | half=test | way=label_before | country=US
+Rx ready for pickup
+{{name.upper}}  DOB {{birth_date.short}}
+Rx# {{order_number.hard}}  Qty 30
+Copay {{price}}
+
+=== birth_date-14 | half=test | way=label_before | country=CA
+Verified caller identity: name, address, birth date {{birth_date.month_day_year}}. Reset link sent to {{email}}, ref {{ticket_number}}.
+
+=== birth_date-15 | half=test | way=label_before | country=US
+In loving memory of {{name}}
+Born {{birth_date.month_day_year}}
+Passed {{date.month_day_year}}
+
+=== birth_date-16 | half=test | way=label_before | country=CA
+Hearing test booked for my dad, d.o.b. {{birth_date.slashes}}, he'll need the ground floor room if there is one.
+
+=== birth_date-17 | half=test | way=sentence | country=US
+The county clerk has me as born in a different year, but my license and passport both say {{birth_date.mon_day_year}}.
+
+=== birth_date-18 | half=test | way=sentence | country=CA
+Grandma has a big birthday coming up, she was born {{birth_date.day_month_year}}, so we're booking the hall for that weekend.
+
+=== birth_date-19 | half=test | way=form_row | country=US
+Member               Birth Date     Member ID        Plan year
+{{name}}         {{birth_date.slashes}}     {{member_id}}       {{year}}
+
+=== birth_date-20 | half=test | way=form_row | country=CA
+| Question | Your answer |
+| --- | --- |
+| When were you born? | {{birth_date.ordinal}} |
+| Preferred class time | evenings |
+| How did you hear about us? | a friend |
+
+=== birth_date-21 | half=test | way=key_value | country=US
+kyc_retry reason=age_check birthdate={{birth_date.iso}} session={{card_like_number}}
+
+=== birth_date-22 | half=test | way=key_value | country=CA
+{
+  "resourceType": "Patient",
+  "birthDate": "{{birth_date.iso}}",
+  "lastUpdated": "{{date.iso}}"
+}
+
+=== birth_date-23 | half=test | way=label_after | country=US
+{{birth_date.short}} <- DOB for the hunting tag application
+
+=== birth_date-24 | half=test | way=no_label | country=CA
+for the form
+{{birth_date.slashes}}
+anything else?

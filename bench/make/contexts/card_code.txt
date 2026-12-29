@@ -1,0 +1,109 @@
+%% group: card_code
+%% main: cvv, pin
+
+%% ---- development half ----
+
+=== card_code-01 | half=dev | way=label_before | country=US
+Card: {{card#1}}
+Exp: {{card_expiry#1}}
+CVV: {{cvv#1}}
+
+=== card_code-02 | half=dev | way=label_before | country=CA
+Your temporary PIN: {{pin}}
+Please change it at any branch or bank machine the first time you use your card.
+
+=== card_code-03 | half=dev | way=label_before | country=US
+the gate code is different now but the storage unit padlock still opens with PIN {{pin}}, go ahead and grab the boxes
+
+=== card_code-04 | half=dev | way=label_before | country=CA
+Phone order for {{name}}
+Visa {{card.visa#1}}
+3-digit code {{cvv#1}}
+Total {{price}}, pickup at {{time}}
+
+=== card_code-05 | half=dev | way=sentence | country=US
+I already gave the lady the card number, and the security code she wanted afterwards is {{cvv}}, so can you finish the booking today?
+
+=== card_code-06 | half=dev | way=sentence | country=CA
+Grandpa can't remember things anymore, so write down that the PIN for his bank card is {{pin}} and keep the paper somewhere safe.
+
+=== card_code-07 | half=dev | way=form_row | country=US
+| Item | Value |
+|---|---|
+| Name on card | {{name.upper}} |
+| Card number | {{card#1}} |
+| Security code | {{cvv#1}} |
+
+=== card_code-08 | half=dev | way=form_row | country=CA
+EMPLOYEE       {{name.lastfirst}}
+BADGE          {{employee_id}}
+ALARM PIN      {{pin}}
+ISSUED         {{date.iso}}
+
+=== card_code-09 | half=dev | way=key_value | country=US
+{"card_number": "{{card#1}}", "cvc": "{{cvv#1}}", "save_card": false}
+
+=== card_code-10 | half=dev | way=key_value | country=CA
+voicemail_reset ext=214 new_pin={{pin}} by={{username}}
+
+=== card_code-11 | half=dev | way=label_after | country=US
+{{cvv}}
+that's the number on the back you were asking about
+
+=== card_code-12 | half=dev | way=no_label | country=CA
+{{pin}}
+don't text it to anyone else, delete this after
+
+%% ---- test half ----
+
+=== card_code-13 | half=test | way=label_before | country=US
+Voucher pickup
+Order {{order_number}}
+PIN: {{pin}}
+
+=== card_code-14 | half=test | way=label_before | country=CA
+Fax authorization form, continued
+Cardholder signature on file.
+CVC2: {{cvv}}
+Authorized amount: {{price}}
+
+=== card_code-15 | half=test | way=label_before | country=US
+Sure. exp {{card_expiry}}, security code {{cvv}}, billing zip {{zip}}. That should be all of it.
+
+=== card_code-16 | half=test | way=label_before | country=CA
+Kids' tablet
+Parental control PIN = {{pin}}
+Screen time ends {{time}}
+
+=== card_code-17 | half=test | way=sentence | country=US
+When the technician arrives he will need to get past the alarm, and the pin he should punch in is {{pin}}.
+
+=== card_code-18 | half=test | way=sentence | country=CA
+The website keeps saying the CVV is wrong even though I am typing {{cvv}} exactly as it is printed on my card.
+
+=== card_code-19 | half=test | way=form_row | country=US
+Card                      Exp       CVV
+{{card#1}}       {{card_expiry#1}}     {{cvv#1}}
+
+=== card_code-20 | half=test | way=form_row | country=CA
+| Locker | Assigned to | PIN |
+|---|---|---|
+| {{model_number}} | {{name}} | {{pin}} |
+
+=== card_code-21 | half=test | way=key_value | country=US
+account_holder,card_last_used,atm_pin
+{{name}},{{date.iso}},{{pin}}
+
+=== card_code-22 | half=test | way=key_value | country=CA
+{
+  "booking": "{{order_number}}",
+  "securityCode": "{{cvv}}",
+  "charge": "{{price}}"
+}
+
+=== card_code-23 | half=test | way=label_after | country=US
+{{pin}} <- debit pin, for the gas. bring me the receipt
+
+=== card_code-24 | half=test | way=no_label | country=CA
+ok its {{cvv}}
+did it go through?

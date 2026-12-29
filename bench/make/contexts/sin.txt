@@ -1,0 +1,113 @@
+%% group: sin
+%% main: sin
+
+%% ---- development half ----
+
+=== sin-01 | half=dev | way=label_before | country=CA
+Hi, payroll asked me to send this over again.
+SIN: {{sin}}
+Let me know if anything else is missing.
+
+=== sin-02 | half=dev | way=label_before | country=CA
+New hire record
+Name: {{name}}
+Date of birth: {{birth_date}}
+Social Insurance Number: {{sin}}
+Start date: {{date}}
+
+=== sin-03 | half=dev | way=label_before | country=CA
+Ticket {{ticket_number}}: T4 slip shows the wrong number. Correct SIN is {{sin}}, please reissue.
+
+=== sin-04 | half=dev | way=label_before | country=CA
+ok my sin # {{sin}} and thats all you need from me right?
+
+=== sin-05 | half=dev | way=sentence | country=CA
+I checked my social insurance card again and the digits on it are {{sin}}, not what you read out on the phone.
+
+=== sin-06 | half=dev | way=sentence | country=CA
+Before my partner can be added to the plan, the insurer wants the social insurance details, so I have put {{sin}} on the enrolment sheet and attached it.
+
+=== sin-07 | half=dev | way=form_row | country=CA
+| Field | Entry |
+|---|---|
+| Employee name | {{name.upper}} |
+| Social Insurance No. | {{sin}} |
+| Annual salary | {{amount}} |
+
+=== sin-08 | half=dev | way=form_row | country=CA
+APPLICANT                 {{name.lastfirst}}
+SOCIAL INSURANCE NUMBER   {{sin}}
+FILE                      {{invoice_number}}
+
+=== sin-09 | half=dev | way=key_value | country=CA
+{"employee_id": "{{employee_id}}", "sin": "{{sin}}", "province": "{{region}}", "schema_version": "{{version}}"}
+
+=== sin-10 | half=dev | way=key_value | country=CA
+row,sin,hire_year
+1,{{sin}},{{year}}
+
+=== sin-11 | half=dev | way=label_after | country=CA
+{{sin}}
+(Social Insurance Number, as printed on the letter)
+
+=== sin-12 | half=dev | way=no_label | country=CA
+here you go
+{{sin}}
+thanks for sorting it out
+
+%% ---- test half ----
+
+=== sin-13 | half=test | way=label_before | country=CA
+Please update my file, the one on record was mistyped. My SIN: {{sin}}
+
+=== sin-14 | half=test | way=label_before | country=CA
+TAX SLIP REQUEST
+Social insurance number: {{sin}}
+Tax year: {{year}}
+Send to: {{email}}
+
+=== sin-15 | half=test | way=label_before | country=CA
+Loan application {{order_number.hard}}
+Applicant: {{name}}
+SIN - {{sin}}
+Requested amount: {{amount}}
+
+=== sin-16 | half=test | way=label_before | country=CA
+Bonjour, voici the number for the benefits form. SIN# {{sin}}
+
+=== sin-17 | half=test | way=sentence | country=CA
+The bank would not open the account until I read them my social insurance number, which I did twice: {{sin}}.
+
+=== sin-18 | half=test | way=sentence | country=CA
+For your records, the insurance number that the government issued to me when I arrived is {{sin}}, and I have had the same one ever since.
+
+=== sin-19 | half=test | way=form_row | country=CA
+Employee             SIN             Pay period
+{{name}}        {{sin}}     {{date.iso}}
+
+=== sin-20 | half=test | way=form_row | country=CA
+Line 1   Last name, first name     {{name.lastfirst}}
+Line 2   Social insurance number   {{sin}}
+Line 3   Date of birth             {{birth_date.iso}}
+Line 4   Home telephone            {{phone}}
+Line 5   Total income              {{amount}}
+
+=== sin-21 | half=test | way=key_value | country=CA
+2 rows exported
+sin={{sin}} status=active batch={{card_like_number}}
+
+=== sin-22 | half=test | way=key_value | country=CA
+{
+  "applicant": "{{name}}",
+  "socialInsuranceNumber": "{{sin}}",
+  "submitted": "{{date.iso}}"
+}
+
+=== sin-23 | half=test | way=label_after | country=CA
+Here is what you asked for:
+{{sin}} - that is my SIN.
+
+=== sin-24 | half=test | way=no_label | country=CA
+found it in the drawer
+{{sin}}
+sent from my phone

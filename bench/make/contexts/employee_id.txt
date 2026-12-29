@@ -1,0 +1,112 @@
+%% group: employee_id
+%% main: employee_id
+
+%% ---- development half ----
+
+=== employee_id-01 | half=dev | way=label_before | country=US
+Welcome aboard, {{name.first}}!
+Your employee ID: {{employee_id}}
+Work email: {{email}}
+First day: {{date}}
+
+=== employee_id-02 | half=dev | way=label_before | country=CA
+I'm locked out of the timesheet system again. Emp # {{employee_id}}. Can you reset it before payroll closes?
+
+=== employee_id-03 | half=dev | way=label_before | country=US
+PAY STUB
+Employee No: {{employee_id}}
+Pay date: {{date.slashes}}
+Gross: {{amount}}
+Net: {{amount}}
+
+=== employee_id-04 | half=dev | way=label_before | country=CA
+Incident report {{ticket_number}}. Reported by staff no. {{employee_id}} at {{time}}: forklift battery charger sparking.
+
+=== employee_id-05 | half=dev | way=sentence | country=US
+Security says my badge stopped working because the system has me under {{employee_id}} and also under an old employee number from my contract days.
+
+=== employee_id-06 | half=dev | way=sentence | country=CA
+For the parking permit they just want your name and staff number, so I wrote {{name}} and {{employee_id}} on the slip and dropped it at reception.
+
+=== employee_id-07 | half=dev | way=form_row | country=US
+| Emp ID | Name | Regular pay | Overtime |
+|---|---|---|---|
+| {{employee_id}} | {{name.lastfirst}} | {{amount}} | {{amount}} |
+
+=== employee_id-08 | half=dev | way=form_row | country=CA
+EMPLOYEE NAME       {{name.upper}}
+EMPLOYEE NUMBER     {{employee_id}}
+DATE OF BIRTH       {{birth_date.adult.iso}}
+HOME PHONE          {{phone}}
+
+=== employee_id-09 | half=dev | way=key_value | country=US
+{"employeeId": "{{employee_id}}", "action": "badge_in", "door": "loading dock", "at": "{{time}}"}
+
+=== employee_id-10 | half=dev | way=key_value | country=CA
+payroll_no,surname,hire_date
+{{employee_id}},{{name.last}},{{date.iso}}
+
+=== employee_id-11 | half=dev | way=label_after | country=US
+{{employee_id}}
+(my associate ID, in case HR asks you)
+
+=== employee_id-12 | half=dev | way=no_label | country=CA
+{{name}}
+{{employee_id}}
+swapping shifts with me on {{date}}
+
+%% ---- test half ----
+
+=== employee_id-13 | half=test | way=label_before | country=CA
+Expense claim
+Claimant: {{name}}
+Personnel number: {{employee_id}}
+Receipt no.: {{invoice_number}}
+Total claimed: {{price}}
+
+=== employee_id-14 | half=test | way=label_before | country=US
+hey it's me, forgot my badge at home. employee number {{employee_id}} if the guard needs it
+
+=== employee_id-15 | half=test | way=label_before | country=CA
+New laptop request. Requester employee #{{employee_id}}, asset model {{model_number}}, needed by {{date}}.
+
+=== employee_id-16 | half=test | way=label_before | country=US
+Your direct deposit change has been received.
+Worker ID: {{employee_id}}
+Effective with the pay period ending {{date}}.
+
+=== employee_id-17 | half=test | way=sentence | country=CA
+When you fill out the benefits enrolment, the employee number it asks for is the one on your pay stub, which for you is {{employee_id}}.
+
+=== employee_id-18 | half=test | way=sentence | country=US
+I approved the time off for the person with staff ID {{employee_id}}, but the calendar still shows them scheduled to open the store.
+
+=== employee_id-19 | half=test | way=form_row | country=CA
+Badge No.     Name                  Extension / Cell
+{{employee_id}}       {{name}}        {{phone}}
+
+=== employee_id-20 | half=test | way=form_row | country=US
+| Personnel file | |
+|---|---|
+| File # | {{employee_id}} |
+| SSN | {{ssn}} |
+| Manager | {{name#2}} |
+
+=== employee_id-21 | half=test | way=key_value | country=CA
+auth ok emp_id={{employee_id}} terminal=kiosk client_version={{version}}
+
+=== employee_id-22 | half=test | way=key_value | country=US
+{
+  "staffNumber": "{{employee_id}}",
+  "fullName": "{{name}}",
+  "workEmail": "{{email}}",
+  "fte": true
+}
+
+=== employee_id-23 | half=test | way=label_after | country=CA
+{{employee_id}} <- employee no. from the old system, keep it on the file until migration is done
+
+=== employee_id-24 | half=test | way=no_label | country=US
+you left this on a sticky note by the microwave
+{{employee_id}}
+tossing it unless you still need it

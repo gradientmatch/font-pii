@@ -1,0 +1,116 @@
+%% group: mac_imei
+%% main: mac, imei
+
+%% ---- development half ----
+
+=== mac_imei-01 | half=dev | way=label_before | country=US
+Please add my new laptop to the office Wi-Fi.
+MAC address: {{mac}}
+Thanks,
+{{name.first}}
+
+=== mac_imei-02 | half=dev | way=label_before | country=CA
+STOLEN PHONE REPORT
+Owner: {{name}}
+Phone number: {{phone}}
+IMEI: {{imei}}
+Last seen: {{date}}, around {{time}}
+
+=== mac_imei-03 | half=dev | way=label_before | country=US
+Trade-in quote {{order_number}}
+Model {{model_number}}, screen cracked
+IMEI # {{imei}}
+Estimated value: {{price}}
+
+=== mac_imei-04 | half=dev | way=label_before | country=CA
+wlan0     Link encap:Ethernet  HWaddr {{mac}}
+          inet addr:{{ipv4}}
+
+=== mac_imei-05 | half=dev | way=sentence | country=US
+I dialed *#06# like you said and the IMEI that popped up is {{imei}}, so can you check whether the phone is still locked to the carrier?
+
+=== mac_imei-06 | half=dev | way=sentence | country=CA
+There's an unknown gadget on our network with the hardware address {{mac}}, and the kids swear it isn't theirs.
+
+=== mac_imei-07 | half=dev | way=form_row | country=US
+| Asset tag | Assigned to | Wi-Fi MAC |
+|---|---|---|
+| {{part_number}} | {{name}} | {{mac}} |
+
+=== mac_imei-08 | half=dev | way=form_row | country=CA
+DEVICE REPAIR INTAKE
+Customer          {{name.upper}}
+Contact           {{phone}}
+IMEI / Serial     {{imei}}
+Deposit paid      {{price}}
+
+=== mac_imei-09 | half=dev | way=key_value | country=US
+{"device": {"imei": "{{imei}}", "os_version": "{{version}}"}, "activated": "{{date.iso}}"}
+
+=== mac_imei-10 | half=dev | way=key_value | country=CA
+DHCPACK ip={{ipv4}} mac={{mac}} lease=86400
+
+=== mac_imei-11 | half=dev | way=label_after | country=CA
+{{imei}}
+IMEI off the box, the phone itself won't turn on anymore
+
+=== mac_imei-12 | half=dev | way=no_label | country=US
+this is the one that keeps dropping
+{{mac}}
+the other two are fine
+
+%% ---- test half ----
+
+=== mac_imei-13 | half=test | way=label_before | country=CA
+Activation failed for line {{phone}}.
+IMEI1: {{imei}}
+IMEI2: {{imei}}
+
+=== mac_imei-14 | half=test | way=label_before | country=US
+Physical Address. . . . . . . . . : {{mac}}
+DHCP Enabled. . . . . . . . . . . : Yes
+
+=== mac_imei-15 | half=test | way=label_before | country=CA
+Modem swap, account {{customer_id}}. New unit model {{model_number}}, CM MAC {{mac}}. Old one returned at the counter.
+
+=== mac_imei-16 | half=test | way=label_before | country=US
+Insurance claim for a lost tablet
+Policyholder: {{name}}
+Device IMEI: {{imei}}
+Purchase price: {{price}}
+
+=== mac_imei-17 | half=test | way=sentence | country=CA
+The police officer asked for the IMEI, and I found it on the old receipt: {{imei}}, printed just under the price.
+
+=== mac_imei-18 | half=test | way=sentence | country=US
+Your printer's network address changed after the new card went in, so the MAC you need to reserve on the router is now {{mac}}.
+
+=== mac_imei-19 | half=test | way=form_row | country=US
+Name                 Ext/Cell          IMEI
+{{name.lastfirst}}       {{phone}}      {{imei}}
+
+=== mac_imei-20 | half=test | way=form_row | country=CA
+| Field | Details |
+|---|---|
+| Residence | {{address}}, {{city}} |
+| Console Ethernet address | {{mac}} |
+| Ticket | {{ticket_number}} |
+
+=== mac_imei-21 | half=test | way=key_value | country=US
+asset,mac_address,warranty_end
+{{part_number}},{{mac}},{{date.iso}}
+{{part_number}},{{mac}},{{date.iso}}
+
+=== mac_imei-22 | half=test | way=key_value | country=CA
+{
+  "subscriber": "{{email}}",
+  "imei": "{{imei}}",
+  "planPrice": "{{price}}"
+}
+
+=== mac_imei-23 | half=test | way=label_after | country=US
+{{mac}} - Wi-Fi address from the settings screen on my phone, private address turned off like you asked
+
+=== mac_imei-24 | half=test | way=no_label | country=CA
+here's the number from the sticker under the battery
+{{imei}}

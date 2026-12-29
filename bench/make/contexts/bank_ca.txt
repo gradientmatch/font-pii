@@ -1,0 +1,108 @@
+%% group: bank_ca
+%% main: bank_ca, bank
+
+%% ---- development half ----
+
+=== bank_ca-01 | half=dev | way=label_before | country=CA
+Direct deposit enrolment
+Transit: {{transit_ca}}
+Account: {{bank_ca.account}}
+I've attached a void cheque as well.
+
+=== bank_ca-02 | half=dev | way=label_before | country=CA
+Hi, the pre-authorized debit for daycare should come out of my chequing from now on. Account no. {{bank_ca}}
+
+=== bank_ca-03 | half=dev | way=label_before | country=CA
+Your e-statement is ready.
+Account number: {{bank_ca}}
+Closing balance: {{amount}}
+
+=== bank_ca-04 | half=dev | way=label_before | country=CA
+union dues refund, acct# {{bank_ca}} thx
+
+=== bank_ca-05 | half=dev | way=sentence | country=CA
+The CRA sent my refund to an old account, and I would like future payments to go into account {{bank_ca}} at the branch in {{city}}.
+
+=== bank_ca-06 | half=dev | way=sentence | country=CA
+I went to pay the hydro bill and saw that my chequing account, {{bank_ca}}, is overdrawn by {{price}}, which makes no sense to me.
+
+=== bank_ca-07 | half=dev | way=form_row | country=CA
+| Account holder | Transit | Account |
+|---|---|---|
+| {{name}} | {{transit_ca}} | {{bank_ca.account}} |
+
+=== bank_ca-08 | half=dev | way=form_row | country=CA
+PAYEE NAME           {{name.upper}}
+SIN                  {{sin}}
+ACCOUNT NUMBER       {{bank_ca}}
+EFFECTIVE DATE       {{date.iso}}
+
+=== bank_ca-09 | half=dev | way=key_value | country=CA
+{"transit": "{{transit_ca}}", "accountNumber": "{{bank_ca.account}}", "currency": "CAD", "amount": "{{price}}"}
+
+=== bank_ca-10 | half=dev | way=key_value | country=CA
+emp_no,surname,bank_account,net_pay
+{{employee_id}},{{name.last}},{{bank_ca}},"{{amount}}"
+
+=== bank_ca-11 | half=dev | way=label_after | country=CA
+{{bank_ca}}
+<- my account at the credit union, for the hockey fees you owe me back
+
+=== bank_ca-12 | half=dev | way=no_label | country=CA
+{{transit_ca}}
+{{bank_ca.account}}
+let me know once you've sent it
+
+%% ---- test half ----
+
+=== bank_ca-13 | half=test | way=label_before | country=CA
+LANDLORD PAYMENT DETAILS
+Payable to: {{name}}
+Bank account: {{bank_ca}}
+Rent: {{price}} due on the first
+
+=== bank_ca-14 | half=test | way=label_before | country=CA
+Fraud case {{ticket_number}} opened {{date}}.
+Compromised account: {{bank_ca}}
+Client reached at {{phone}}.
+
+=== bank_ca-15 | half=test | way=label_before | country=CA
+For the RESP withdrawal, deposit to acct {{bank_ca.account}}, transit {{transit_ca}}. Thank you.
+
+=== bank_ca-16 | half=test | way=label_before | country=CA
+Pension direct deposit change
+Member: {{name}}, born {{birth_date}}
+New account number: {{bank_ca}}
+
+=== bank_ca-17 | half=test | way=sentence | country=CA
+Before you close my old account at the bank, please move whatever is left into {{bank_ca}}, which is the one I use now.
+
+=== bank_ca-18 | half=test | way=sentence | country=CA
+My accountant says the GST remittance was debited from account {{bank_ca}} twice and wants a letter from you confirming it.
+
+=== bank_ca-19 | half=test | way=form_row | country=CA
+Account              Type          Balance
+{{bank_ca}}            Savings       {{amount}}
+
+=== bank_ca-20 | half=test | way=form_row | country=CA
+| Volunteer | {{name}} |
+| Email | {{email}} |
+| Account for expense claims | {{bank_ca}} |
+
+=== bank_ca-21 | half=test | way=key_value | country=CA
+eft_return code=closed_account account={{bank_ca}} item={{order_number.hard}} date={{date.iso}}
+
+=== bank_ca-22 | half=test | way=key_value | country=CA
+{
+  "claimant": "{{name}}",
+  "bankAccount": "{{bank_ca}}",
+  "benefit": "{{price}}"
+}
+
+=== bank_ca-23 | half=test | way=label_after | country=CA
+{{bank_ca}}
+That's the account number off the bottom of the cheque, I hope I read it right.
+
+=== bank_ca-24 | half=test | way=no_label | country=CA
+for the split on the cabin
+{{bank_ca}}

@@ -1,0 +1,111 @@
+%% group: health_other
+%% main: health_sk, health_mb, health_nb, health_ns, health_nl, health_pe
+
+%% ---- development half ----
+
+=== health_other-01 | half=dev | way=label_before | country=CA | region=SK
+Patient: {{name.full}}
+HSN: {{health_sk}}
+DOB: {{birth_date.dd_mon_yyyy}}
+Ordering provider: {{title#2}} {{name.last#2}}
+
+=== health_other-02 | half=dev | way=label_before | country=CA | region=MB
+Hi, the physio needs our numbers before Monday. My PHIN: {{health_mb}}
+
+=== health_other-03 | half=dev | way=label_before | country=CA | region=NB
+NB Medicare number: {{health_nb}}
+Expiry: {{date}}
+Please renew before travelling out of province.
+
+=== health_other-04 | half=dev | way=label_before | country=CA | region=NL
+MCP #: {{health_nl}}
+Blood work booked {{date}} at {{time}}. Nothing to eat after midnight.
+
+=== health_other-05 | half=dev | way=sentence | country=CA | region=NS
+I just need the clinic to know that my health card number is {{health_ns}} now that the replacement has arrived.
+
+=== health_other-06 | half=dev | way=sentence | country=CA | region=PE
+We are on the patient registry waiting list, and the woman on the phone read my PEI health number back to me as {{health_pe}}, which is right.
+
+=== health_other-07 | half=dev | way=form_row | country=CA | region=NS
+| Name | MSI health card | Phone |
+|---|---|---|
+| {{name}} | {{health_ns}} | {{phone}} |
+
+=== health_other-08 | half=dev | way=form_row | country=CA | region=SK
+HEALTH SERVICES NUMBER     {{health_sk}}
+SURNAME                    {{name.last}}
+GIVEN NAMES                {{name.first}}
+MAILING ADDRESS            {{address}}
+TOWN / POSTAL CODE         {{city}}  {{postal}}
+
+=== health_other-09 | half=dev | way=key_value | country=CA | region=NB
+{"medicareNumber": "{{health_nb}}", "vaccine": "influenza", "site": "{{org}}"}
+
+=== health_other-10 | half=dev | way=key_value | country=CA | region=NL
+mcp_number,service_date,fee
+{{health_nl}},{{date.iso}},"{{price}}"
+
+=== health_other-11 | half=dev | way=label_after | country=CA | region=MB
+{{health_mb}}
+(9-digit PHIN, the long one on the Manitoba Health card)
+
+=== health_other-12 | half=dev | way=no_label | country=CA | region=PE
+here's hers
+{{health_pe}}
+thanks for dropping her off
+
+%% ---- test half ----
+
+=== health_other-13 | half=test | way=label_before | country=CA | region=PE
+Prescription transfer
+Customer: {{name}}
+PEI Health Card: {{health_pe}}
+Previous pharmacy phone: {{phone}}
+
+=== health_other-14 | half=test | way=label_before | country=CA | region=NS
+Claim {{invoice_number}} returned: card expired. Nova Scotia health card no. {{health_ns}}. Resubmit once renewed.
+
+=== health_other-15 | half=test | way=label_before | country=CA | region=MB
+Home care referral
+Client {{name.full}}, born {{birth_date}}
+Manitoba Health PHIN {{health_mb}}
+Lives alone, buzzer code at door.
+
+=== health_other-16 | half=test | way=label_before | country=CA | region=SK
+morning! sask health card number: {{health_sk}} :) can i still get in for the {{time}} spot
+
+=== health_other-17 | half=test | way=sentence | country=CA | region=NL
+The hospital in {{city}} still had my maiden name attached to my MCP, {{health_nl}}, so the results went to the wrong chart.
+
+=== health_other-18 | half=test | way=sentence | country=CA | region=NB
+Could you check why Medicare has refused the visit when the number I gave, {{health_nb}}, is the one printed on my card?
+
+=== health_other-19 | half=test | way=form_row | country=CA | region=NL
+Resident                 MCP              Physician
+{{name.lastfirst}}        {{health_nl}}     {{title#2}} {{name.last#2}}
+
+=== health_other-20 | half=test | way=form_row | country=CA | region=NS
+| Health card number | {{health_ns}} |
+| Date of birth | {{birth_date.iso}} |
+| Pharmacy receipt | {{invoice_number}} |
+
+=== health_other-21 | half=test | way=key_value | country=CA | region=SK
+registry_match hsn={{health_sk}} score=exact app_version={{version}}
+
+=== health_other-22 | half=test | way=key_value | country=CA | region=PE
+{
+  "screening": {
+    "participant": "{{name}}",
+    "healthCard": "{{health_pe}}",
+    "kitSerial": "{{part_number}}"
+  }
+}
+
+=== health_other-23 | half=test | way=label_after | country=CA | region=NB
+{{health_nb}} - Medicare, mine. Put it under {{name.full}}.
+
+=== health_other-24 | half=test | way=no_label | country=CA | region=MB
+{{name.first}} {{name.last}}
+{{health_mb}}
+{{phone}}

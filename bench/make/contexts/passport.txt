@@ -1,0 +1,112 @@
+%% group: passport
+%% main: passport, passport_us, passport_ca
+
+%% ---- development half ----
+
+=== passport-01 | half=dev | way=label_before | country=CA
+Flight booking for the conference
+Traveller: {{name}}
+Passport #: {{passport}}
+Departing {{date.day_month_year}} on {{flight_number}}
+
+=== passport-02 | half=dev | way=label_before | country=US
+Hi! For the cruise check-in you asked for my passport number: {{passport}}. My husband will send his tonight.
+
+=== passport-03 | half=dev | way=label_before | country=CA
+VISITOR RECORD - port of entry
+Holder's passport No. {{passport_us}}
+Date of birth: {{birth_date.dd_mon_yyyy}}
+Admit until: {{date.dd_mon_yyyy}}
+
+=== passport-04 | half=dev | way=label_before | country=US
+Visa application {{order_number}}: PPT {{passport}}, expiry {{date.short}}, fee {{price}} paid.
+
+=== passport-05 | half=dev | way=sentence | country=CA
+I renewed my passport in the spring, so the airline profile still shows the old one and not {{passport}}.
+
+=== passport-06 | half=dev | way=sentence | country=US
+The hotel we booked abroad needs a passport for every guest, and mine is {{passport}} in case the scan I attached is too blurry.
+
+=== passport-07 | half=dev | way=form_row | country=US
+| Passenger | Passport number | Nationality | Seat |
+|---|---|---|---|
+| {{name.lastfirst}} | {{passport}} | {{country}} | 14C |
+
+=== passport-08 | half=dev | way=form_row | country=CA
+Surname / Nom                  {{name.last}}
+Given names / Prénoms          {{name.first}}
+Passport No. / N° de passeport {{passport}}
+Date of expiry                 {{date.dd_mon_yyyy}}
+
+=== passport-09 | half=dev | way=key_value | country=US
+{"guest": "{{name}}", "passportNumber": "{{passport}}", "nights": 4, "confirmation": "{{order_number.hard}}"}
+
+=== passport-10 | half=dev | way=key_value | country=CA
+traveller_id,doc_type,doc_number,expires
+{{employee_id}},PASSPORT,{{passport}},{{date.iso}}
+
+=== passport-11 | half=dev | way=label_after | country=CA
+{{passport}}
+(passport number, for the group visa list)
+
+=== passport-12 | half=dev | way=no_label | country=US
+at the counter now and they want it, can you read this back to me
+{{passport}}
+
+%% ---- test half ----
+
+=== passport-13 | half=test | way=label_before | country=US
+LOST OR STOLEN DOCUMENT REPORT  no. {{ticket_number}}
+Passport book number: {{passport}}
+Last seen: {{city}} airport, {{date.month_day_year}}
+Contact phone: {{phone}}
+
+=== passport-14 | half=test | way=label_before | country=CA
+Notary note: ID sighted for {{name}} - passport {{passport}}, photo matches.
+
+=== passport-15 | half=test | way=label_before | country=US
+ppt no {{passport}} .. is that enough or do you need the issue date too
+
+=== passport-16 | half=test | way=label_before | country=CA
+Security clearance file {{order_number.hard}}
+Employee: {{name}}
+Travel document number: {{passport}}
+Clearance review due {{date.iso}}
+
+=== passport-17 | half=test | way=sentence | country=CA
+Border staff kept my passport for a few minutes because the system had {{passport}} flagged as reported lost, which I never did.
+
+=== passport-18 | half=test | way=sentence | country=US
+If anything happens to me on the trek, the embassy will want to know that I travel on passport {{passport}}, so keep this message.
+
+=== passport-19 | half=test | way=form_row | country=CA
+NAME                 DOB           PASSPORT       ROOM
+{{name}}         {{birth_date.iso}}    {{passport}}      {{model_number}}
+
+=== passport-20 | half=test | way=form_row | country=US
+| 4. Passport details | |
+|---|---|
+| Number | {{passport}} |
+| Date of issue | {{date.slashes}} |
+| Issuing country | {{country}} |
+
+=== passport-21 | half=test | way=key_value | country=CA
+apis_submit status=ok pax="{{name.upper}}" passport={{passport}} flight={{flight_number}}
+
+=== passport-22 | half=test | way=key_value | country=US
+{
+  "kyc_check": "document",
+  "document": {
+    "type": "passport",
+    "number": "{{passport}}"
+  },
+  "ip": "{{ip}}"
+}
+
+=== passport-23 | half=test | way=label_after | country=US
+{{passport}} is what's printed top right on the photo page, that's the passport number
+
+=== passport-24 | half=test | way=no_label | country=CA
+{{name}}
+{{passport}}
+{{birth_date.short}}

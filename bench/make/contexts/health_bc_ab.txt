@@ -1,0 +1,109 @@
+%% group: health_bc_ab
+%% main: health_bc, health_ab
+
+%% ---- development half ----
+
+=== health_bc_ab-01 | half=dev | way=label_before | country=CA | region=BC
+Patient: {{name.full}}
+DOB: {{birth_date}}
+PHN: {{health_bc}}
+Collected {{time}}, fasting.
+
+=== health_bc_ab-02 | half=dev | way=label_before | country=CA | region=AB
+Hi there, I need a refill on my inhaler. Alberta Health Care number: {{health_ab}}. Thanks, {{name.first}}
+
+=== health_bc_ab-03 | half=dev | way=label_before | country=CA | region=BC
+my carecard number is {{health_bc}} if the walk in still has me under the old one
+
+=== health_bc_ab-04 | half=dev | way=label_before | country=CA | region=AB
+AHCIP registration change
+Former address on file: {{address}}, {{city}}
+Personal Health Number: {{health_ab}}
+Effective: {{date}}
+
+=== health_bc_ab-05 | half=dev | way=sentence | country=CA | region=BC
+I tried to book online but the site keeps saying my personal health number {{health_bc}} does not match the date of birth I typed.
+
+=== health_bc_ab-06 | half=dev | way=sentence | country=CA | region=AB
+The optometrist asked for my Alberta health card, and since it was at home I read them {{health_ab}} from a photo on my phone.
+
+=== health_bc_ab-07 | half=dev | way=form_row | country=CA | region=BC
+| Student | Care Card / PHN | Parent contact |
+|---|---|---|
+| {{name}} | {{health_bc}} | {{phone}} |
+
+=== health_bc_ab-08 | half=dev | way=form_row | country=CA | region=AB
+LAST, FIRST          {{name.lastfirst}}
+ULI                  {{health_ab}}
+BIRTHDATE            {{birth_date.dd_mon_yyyy}}
+ENCOUNTER            {{order_number.hard}}
+
+=== health_bc_ab-09 | half=dev | way=key_value | country=CA | region=BC
+{"phn": "{{health_bc}}", "claimAmount": "{{price}}", "claimRef": "{{ticket_number}}"}
+
+=== health_bc_ab-10 | half=dev | way=key_value | country=CA | region=AB
+uli,dose_date,lot
+{{health_ab}},{{date.iso}},{{part_number}}
+
+=== health_bc_ab-11 | half=dev | way=label_after | country=CA | region=BC
+{{health_bc}}
+(PHN from the back of the BC Services Card)
+
+=== health_bc_ab-12 | half=dev | way=no_label | country=CA | region=AB
+{{name.full}}
+{{health_ab}}
+{{birth_date.slashes}}
+
+%% ---- test half ----
+
+=== health_bc_ab-13 | half=test | way=label_before | country=CA | region=AB
+Physio intake sheet
+Who referred you: {{title#2}} {{name.last#2}}
+AB health care #: {{health_ab}}
+Daytime phone: {{phone}}
+
+=== health_bc_ab-14 | half=test | way=label_before | country=CA | region=BC
+PharmaNet query failed for PHN {{health_bc}}. Please verify ID at the counter before dispensing.
+
+=== health_bc_ab-15 | half=test | way=label_before | country=CA | region=AB
+Transfer of care
+Re: {{name}} ({{birth_date.mon_day_year}})
+Alberta PHN: {{health_ab}}
+Please continue the current metformin dose once daily.
+
+=== health_bc_ab-16 | half=test | way=label_before | country=CA | region=BC
+BC Services Card no. {{health_bc}} - scanned at reception, photo matches.
+
+=== health_bc_ab-17 | half=test | way=sentence | country=CA | region=BC
+When we moved back from {{country}} it took three months to get coverage again, and they gave me the same personal health number as before, {{health_bc}}.
+
+=== health_bc_ab-18 | half=test | way=sentence | country=CA | region=AB
+The ambulance bill {{invoice_number}} has my Alberta healthcare number wrong, it should read {{health_ab}} before it goes to Blue Cross.
+
+=== health_bc_ab-19 | half=test | way=form_row | country=CA | region=AB
+| Health care number | {{health_ab}} |
+| Name | {{name}} |
+| Postal code | {{postal}} |
+
+=== health_bc_ab-20 | half=test | way=form_row | country=CA | region=BC
+Tray time    Patient                 PHN               Diet
+{{time}}     {{name.lastfirst}}     {{health_bc}}     regular
+
+=== health_bc_ab-21 | half=test | way=key_value | country=CA | region=BC
+eligibility.check phn={{health_bc}} result=active msp_version={{version}}
+
+=== health_bc_ab-22 | half=test | way=key_value | country=CA | region=AB
+{
+  "registrant": "{{name}}",
+  "albertaPhn": "{{health_ab}}",
+  "mailingPostalCode": "{{postal}}",
+  "cardPrinted": "{{date.iso}}"
+}
+
+=== health_bc_ab-23 | half=test | way=label_after | country=CA | region=AB
+{{health_ab}} is the health care number, the kid's not mine. Mine is in the glovebox.
+
+=== health_bc_ab-24 | half=test | way=no_label | country=CA | region=BC
+got it off the fridge
+{{health_bc}}
+leaving at {{time}}

@@ -1,0 +1,118 @@
+%% group: address_us
+%% main: address_us, address
+
+%% ---- development half ----
+
+=== address_us-01 | half=dev | way=label_before | country=US
+Please send the replacement to my new place.
+Address: {{address}}, {{city}}, {{region}} {{zip}}
+The old apartment has already been rented out.
+
+=== address_us-02 | half=dev | way=label_before | country=US
+Ship to: {{name}}
+Street: {{address}}
+City: {{city}}
+State: {{region}}
+Zip: {{zip}}
+
+=== address_us-03 | half=dev | way=label_before | country=US
+WORK ORDER {{ticket_number}}
+Customer address: {{address}}, {{city}} {{region}}
+Issue: water heater leaking from the bottom
+Window: after {{time}}
+
+=== address_us-04 | half=dev | way=label_before | country=US
+Mailing Address: {{address}}
+                 {{city}}, {{region}} {{zip}}
+Phone on file: {{phone}}
+
+=== address_us-05 | half=dev | way=sentence | country=US
+We finally closed on the house, so from next week please send anything for us to {{address}} in {{city}} and not to the apartment.
+
+=== address_us-06 | half=dev | way=sentence | country=US
+The courier says they attempted delivery at {{address}} yesterday, but nobody here got a knock or a slip, and order {{order_number}} is still showing as out.
+
+=== address_us-07 | half=dev | way=form_row | country=US
+| Tenant | Property address | Monthly rent |
+|---|---|---|
+| {{name}} | {{address.street}} | {{price}} |
+
+=== address_us-08 | half=dev | way=form_row | country=US
+EMPLOYEE NAME      {{name.upper}}
+HOME ADDRESS       {{address}}
+CITY/STATE/ZIP     {{city}}, {{region}} {{zip}}
+DATE OF BIRTH      {{birth_date.slashes}}
+
+=== address_us-09 | half=dev | way=key_value | country=US
+{"shipping": {"line1": "{{address}}", "city": "{{city}}", "state": "{{region}}", "postal_code": "{{zip}}"}, "carrier_ref": "{{tracking_number}}"}
+
+=== address_us-10 | half=dev | way=key_value | country=US
+customer_id,street_address,city,state,balance
+{{customer_id}},"{{address}}",{{city}},{{region}},"{{amount}}"
+
+=== address_us-11 | half=dev | way=label_after | country=US
+{{address}}
+{{city}}, {{region}} {{zip}}
+(this is the address to use for the W-2, not the one in the portal)
+
+=== address_us-12 | half=dev | way=no_label | country=US
+ok found it
+{{address}}
+that what you wanted for the invite list?
+
+%% ---- test half ----
+
+=== address_us-13 | half=test | way=label_before | country=US
+Hi, I moved in March and my statements are still going to the old unit. New address: {{address}}, {{city}}, {{region}} {{zip}}. Can you update it?
+
+=== address_us-14 | half=test | way=label_before | country=US
+RETURN ADDRESS:
+{{name}}
+{{address}}
+{{city}}, {{region}} {{zip}}
+
+=== address_us-15 | half=test | way=label_before | country=US
+Patient: {{name}}   DOB: {{birth_date}}
+Resides at: {{address}}, {{city}}, {{region}}
+Employer on file: {{org}}
+
+=== address_us-16 | half=test | way=label_before | country=US
+addr on the booking - {{address}}
+dropoff is the airport, flight {{flight_number}}
+leaving {{time}}
+
+=== address_us-17 | half=test | way=sentence | country=US
+I reported the dark streetlight two weeks ago, and if you need to reach me in writing my address is {{address}}, {{city}}.
+
+=== address_us-18 | half=test | way=sentence | country=US
+Per our phone conversation, claim {{invoice_number}} on the policy for {{address}}, {{city}} has been assigned, and an adjuster will call you before {{date}}.
+
+=== address_us-19 | half=test | way=form_row | country=US
+Name                  Street                            Zip
+{{name}}         {{address}}           {{zip}}
+
+=== address_us-20 | half=test | way=form_row | country=US
+| Billing address | {{address}} |
+| City | {{city}} |
+| State | {{region_name}} |
+| Card on file | {{card}} |
+
+=== address_us-21 | half=test | way=key_value | country=US
+address_validated input="{{address}}" city="{{city}}" state={{region}} result=deliverable
+
+=== address_us-22 | half=test | way=key_value | country=US
+{
+  "donor": "{{name}}",
+  "email": "{{email}}",
+  "street": "{{address}}",
+  "gift": "{{price}}"
+}
+
+=== address_us-23 | half=test | way=label_after | country=US
+{{address}}
+That's the address the pharmacy still has for Mom. Can you get them to change it?
+
+=== address_us-24 | half=test | way=no_label | country=US
+{{name}}
+{{address}}
+{{city}}, {{region}} {{zip}}

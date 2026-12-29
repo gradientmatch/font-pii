@@ -1,0 +1,107 @@
+%% group: health_on
+%% main: health_on
+
+%% ---- development half ----
+
+=== health_on-01 | half=dev | way=label_before | country=CA | region=ON
+Clinic intake
+Patient: {{name}}
+DOB: {{birth_date}}
+Health card: {{health_on}}
+Reason for visit: sore knee for two weeks
+
+=== health_on-02 | half=dev | way=label_before | country=CA | region=ON
+Hi, booking for my son. OHIP number: {{health_on}}. Mornings work best.
+
+=== health_on-03 | half=dev | way=label_before | country=CA | region=ON
+HCN: {{health_on}}
+Specimen received {{time}}. Requisition {{order_number.hard}}.
+
+=== health_on-04 | half=dev | way=label_before | country=CA | region=ON
+my health card # {{health_on}}, can you check if the referral went through
+
+=== health_on-05 | half=dev | way=sentence | country=CA | region=ON
+I renewed my health card last month, so the pharmacy should now have {{health_on}} on my profile instead of the expired one.
+
+=== health_on-06 | half=dev | way=sentence | country=CA | region=ON
+The receptionist said the OHIP system rejected the visit, but the card in my wallet clearly shows {{health_on}} and it has not expired.
+
+=== health_on-07 | half=dev | way=form_row | country=CA | region=ON
+| Patient | Health card | Appointment |
+|---|---|---|
+| {{name.lastfirst}} | {{health_on}} | {{time}} |
+
+=== health_on-08 | half=dev | way=form_row | country=CA | region=ON
+FAMILY NAME, GIVEN NAME    {{name.lastfirst}}
+HEALTH NUMBER / VERSION    {{health_on}}
+HOME ADDRESS               {{address}}
+CITY                       {{city}}
+POSTAL CODE                {{postal}}
+
+=== health_on-09 | half=dev | way=key_value | country=CA | region=ON
+{"resource": "patient", "healthCardNumber": "{{health_on}}", "apiVersion": "{{version}}"}
+
+=== health_on-10 | half=dev | way=key_value | country=CA | region=ON
+mrn,health_card,birth_date
+{{mrn}},{{health_on}},{{birth_date.iso}}
+
+=== health_on-11 | half=dev | way=label_after | country=CA | region=ON
+{{health_on}}
+^ OHIP card, front side
+
+=== health_on-12 | half=dev | way=no_label | country=CA | region=ON
+running late, sorry
+{{health_on}}
+see you at {{time}}
+
+%% ---- test half ----
+
+=== health_on-13 | half=test | way=label_before | country=CA | region=ON
+Referral letter
+Re: {{name}}, born {{birth_date}}
+Ontario health card number: {{health_on}}
+Please see at your earliest convenience.
+
+=== health_on-14 | half=test | way=label_before | country=CA | region=ON
+Lab requisition. OHIP: {{health_on}}. Sample volume {{measurement.volume}}.
+
+=== health_on-15 | half=test | way=label_before | country=CA | region=ON
+Reminder to front desk: update the chart, new version code. Health card no. {{health_on}}
+
+=== health_on-16 | half=test | way=label_before | country=CA | region=ON
+Insurance claim {{invoice_number}}
+Claimant: {{name}}
+Provincial health number: {{health_on}}
+Amount claimed: {{price}}
+
+=== health_on-17 | half=test | way=sentence | country=CA | region=ON
+When I called the walk-in about my health card they found two files under {{health_on}} and asked me to come in with photo ID.
+
+=== health_on-18 | half=test | way=sentence | country=CA | region=ON
+My mother keeps forgetting her OHIP card at home, so I saved the numbers {{health_on}} in my notes for the next hospital visit.
+
+=== health_on-19 | half=test | way=form_row | country=CA | region=ON
+Name                 Health card           Phone
+{{name}}        {{health_on}}       {{phone}}
+
+=== health_on-20 | half=test | way=form_row | country=CA | region=ON
+| OHIP number | {{health_on}} |
+| Physician | {{title#2}} {{name.last#2}} |
+| Room | {{model_number}} |
+
+=== health_on-21 | half=test | way=key_value | country=CA | region=ON
+encounter_opened patient_hcn={{health_on}} source=kiosk build={{version.hard}}
+
+=== health_on-22 | half=test | way=key_value | country=CA | region=ON
+{
+  "patientName": "{{name}}",
+  "ohip": "{{health_on}}",
+  "visitDate": "{{date.iso}}"
+}
+
+=== health_on-23 | half=test | way=label_after | country=CA | region=ON
+{{health_on}} <- that's the health number plus whatever letters were beside it, typed straight off the card.
+
+=== health_on-24 | half=test | way=no_label | country=CA | region=ON
+found it, here
+{{health_on}}

@@ -1,0 +1,114 @@
+%% group: medicare_us
+%% main: medicare_us
+
+%% ---- development half ----
+
+=== medicare_us-01 | half=dev | way=label_before | country=US
+Good morning, I turned 65 in the spring and my new card came. Medicare number: {{medicare_us}}. Please take the old insurance off my file.
+
+=== medicare_us-02 | half=dev | way=label_before | country=US
+PATIENT REGISTRATION
+Name: {{name.full}}
+DOB: {{birth_date.senior.slashes}}
+MBI: {{medicare_us}}
+Secondary coverage: none
+
+=== medicare_us-03 | half=dev | way=label_before | country=US
+pharmacy note: pt brought red white and blue card. Medicare ID {{medicare_us}}. Flu shot given {{time}}.
+
+=== medicare_us-04 | half=dev | way=label_before | country=US
+Claim {{ticket_number}} denied - beneficiary not found.
+Submitted Medicare Beneficiary Identifier: {{medicare_us}}
+Billed amount: {{price}}
+
+=== medicare_us-05 | half=dev | way=sentence | country=US
+Somebody called claiming to be from Medicare and I am worried because I read them my number, {{medicare_us}}, before I hung up.
+
+=== medicare_us-06 | half=dev | way=sentence | country=US
+Mom's Medicare card says {{medicare_us}} under her name, so that is what I wrote on the hospital forms.
+
+=== medicare_us-07 | half=dev | way=form_row | country=US
+| Resident | Medicare # | Admit date |
+|---|---|---|
+| {{name.lastfirst}} | {{medicare_us}} | {{date.slashes}} |
+
+=== medicare_us-08 | half=dev | way=form_row | country=US
+1a. INSURED'S I.D. NUMBER      {{medicare_us}}
+2.  PATIENT'S NAME             {{name.lastfirst}}
+3.  PATIENT'S BIRTH DATE       {{birth_date.senior.slashes}}
+5.  PATIENT'S ADDRESS          {{address}}
+    CITY / STATE / ZIP         {{city}}, {{region}} {{zip}}
+
+=== medicare_us-09 | half=dev | way=key_value | country=US
+{"transaction": "eligibility", "mbi": "{{medicare_us}}", "partB": true, "api": "{{version}}"}
+
+=== medicare_us-10 | half=dev | way=key_value | country=US
+patient_last,mbi,dos,charge
+{{name.last}},{{medicare_us}},{{date.iso}},"{{amount}}"
+
+=== medicare_us-11 | half=dev | way=label_after | country=US
+{{medicare_us}}
+That is the Medicare number off the card. Part A and Part B both started the same month.
+
+=== medicare_us-12 | half=dev | way=no_label | country=US
+ok grandpa found it
+{{medicare_us}}
+he says hi
+
+%% ---- test half ----
+
+=== medicare_us-13 | half=test | way=label_before | country=US
+Ambulance run sheet
+Unit {{model_number.plain}}, on scene {{time}}
+Pt: {{name}}, {{birth_date.senior.short}}
+Medicare: {{medicare_us}}
+
+=== medicare_us-14 | half=test | way=label_before | country=US
+Please reprocess. Correct MBI is {{medicare_us}}; the one on the first claim had a zero typed for the letter.
+
+=== medicare_us-15 | half=test | way=label_before | country=US
+Your Medicare Summary Notice
+Notice for: {{name.upper}}
+Medicare Number: {{medicare_us}}
+You may be billed: {{price}}
+
+=== medicare_us-16 | half=test | way=label_before | country=US
+hi, switching to your Part D plan. my medicare claim number is {{medicare_us}}, call me at {{phone}} if you need more
+
+=== medicare_us-17 | half=test | way=sentence | country=US
+I have been on hold for an hour trying to find out why the Medicare number {{medicare_us}} still shows my old address in {{city}}.
+
+=== medicare_us-18 | half=test | way=sentence | country=US
+For the counseling appointment, bring a list of your prescriptions; I already noted your Medicare ID as {{medicare_us}} from our call.
+
+=== medicare_us-19 | half=test | way=form_row | country=US
+Beneficiary             Medicare Number      Effective
+{{name}}           {{medicare_us}}       {{date.mon_day_year}}
+
+=== medicare_us-20 | half=test | way=form_row | country=US
+| Item | Details |
+|---|---|
+| Primary payer | Medicare Part B |
+| MBI | {{medicare_us}} |
+| Equipment | walker, model {{model_number}} |
+| Deliver to | {{address}}, {{city}}, {{region}} {{zip}} |
+
+=== medicare_us-21 | half=test | way=key_value | country=US
+270 request queued: payer=CMS member_mbi={{medicare_us}} trace={{tracking_number}}
+
+=== medicare_us-22 | half=test | way=key_value | country=US
+{
+  "beneficiary": {
+    "firstName": "{{name.first}}",
+    "lastName": "{{name.last}}",
+    "medicareNumber": "{{medicare_us}}"
+  }
+}
+
+=== medicare_us-23 | half=test | way=label_after | country=US
+It's {{medicare_us}}, the Medicare one, not the supplement card.
+
+=== medicare_us-24 | half=test | way=no_label | country=US
+{{name.full}}
+{{medicare_us}}
+{{phone}}

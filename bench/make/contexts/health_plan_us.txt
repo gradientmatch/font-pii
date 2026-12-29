@@ -1,0 +1,113 @@
+%% group: health_plan_us
+%% main: health_plan
+
+%% ---- development half ----
+
+=== health_plan_us-01 | half=dev | way=label_before | country=US
+Hi, here is the new insurance from my job.
+Member ID: {{health_plan}}
+Can you rerun the bill from {{date}}?
+
+=== health_plan_us-02 | half=dev | way=label_before | country=US
+Subscriber: {{name.full}}
+Subscriber ID: {{health_plan}}
+Plan type: PPO
+Office visit copay: {{price}}
+
+=== health_plan_us-03 | half=dev | way=label_before | country=US
+Prior auth request
+Patient {{name.lastfirst}}  DOB {{birth_date.slashes}}
+Insurance ID# {{health_plan}}
+Requested: MRI, left shoulder
+
+=== health_plan_us-04 | half=dev | way=label_before | country=US
+policy number {{health_plan}}, thats the health one not the car
+
+=== health_plan_us-05 | half=dev | way=sentence | country=US
+The front desk says my insurance comes back inactive, even though I have been paying every month under member number {{health_plan}}.
+
+=== health_plan_us-06 | half=dev | way=sentence | country=US
+When you add the baby to our health plan, use the same subscriber number as mine, {{health_plan}}, and send the new cards to the house.
+
+=== health_plan_us-07 | half=dev | way=form_row | country=US
+| Dependent | Member ID | Relationship |
+|---|---|---|
+| {{name#2}} | {{health_plan}} | spouse |
+
+=== health_plan_us-08 | half=dev | way=form_row | country=US
+INSURANCE CARRIER     {{org}}
+ID NUMBER             {{health_plan}}
+POLICY HOLDER         {{name}}
+HOLDER'S DOB          {{birth_date}}
+CLAIMS PHONE          {{phone}}
+
+=== health_plan_us-09 | half=dev | way=key_value | country=US
+{"memberId": "{{health_plan}}", "claimId": "{{invoice_number}}", "patientResponsibility": "{{price}}"}
+
+=== health_plan_us-10 | half=dev | way=key_value | country=US
+subscriber_id,first_name,last_name,zip,plan_year
+{{health_plan}},{{name.first}},{{name.last}},{{zip}},{{year}}
+
+=== health_plan_us-11 | half=dev | way=label_after | country=US
+{{health_plan}}
+^ ID on the front of my insurance card, under the logo
+
+=== health_plan_us-12 | half=dev | way=no_label | country=US
+sorry just saw this
+{{health_plan}}
+lmk if it goes through
+
+%% ---- test half ----
+
+=== health_plan_us-13 | half=test | way=label_before | country=US
+EXPLANATION OF BENEFITS - THIS IS NOT A BILL
+Member: {{name.upper}}
+Identification No: {{health_plan}}
+Date of service: {{date.slashes}}
+Amount you owe: {{price}}
+
+=== health_plan_us-14 | half=test | way=label_before | country=US
+Verified benefits w/ rep {{name.first#2}} at {{time}}. Mbr ID {{health_plan}}, deductible not yet met.
+
+=== health_plan_us-15 | half=test | way=label_before | country=US
+Dental plan enrollment confirmed.
+Your member number: {{health_plan}}
+Log in with {{email}} to print a temporary card.
+
+=== health_plan_us-16 | half=test | way=label_before | country=US
+COBRA election, certificate # {{health_plan}}. Check for {{price}} is in the mail.
+
+=== health_plan_us-17 | half=test | way=sentence | country=US
+I got a letter saying my health insurance ID is changing in January, but the pharmacy is still billing {{health_plan}} and it keeps getting rejected.
+
+=== health_plan_us-18 | half=test | way=sentence | country=US
+Our records show that the Medicaid plan member enrolled as {{health_plan}} has not yet chosen a primary care provider.
+
+=== health_plan_us-19 | half=test | way=form_row | country=US
+Patient              Card ID#             Copay
+{{name}}        {{health_plan}}      {{price}}
+
+=== health_plan_us-20 | half=test | way=form_row | country=US
+| Vision member ID | {{health_plan}} |
+| Frames | {{model_number}} |
+| Lab order | {{order_number}} |
+
+=== health_plan_us-21 | half=test | way=key_value | country=US
+INFO eligibility ok subscriber={{health_plan}} network=in build={{version}}
+
+=== health_plan_us-22 | half=test | way=key_value | country=US
+{
+  "coverage": {
+    "insuranceMemberId": "{{health_plan}}",
+    "holder": "{{name}}",
+    "effective": "{{date.iso}}"
+  }
+}
+
+=== health_plan_us-23 | half=test | way=label_after | country=US
+{{health_plan}} (insurance ID, mine and the kids are all under it)
+
+=== health_plan_us-24 | half=test | way=no_label | country=US
+{{name.full}}
+{{birth_date.slashes}}
+{{health_plan}}

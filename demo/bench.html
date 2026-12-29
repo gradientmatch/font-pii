@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PII Mono layout time</title>
+<style>
+  @font-face { font-family: "PII Mono"; src: url("../build/PIIMono.woff2") format("woff2"); }
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 46rem; padding: 2rem 1rem; }
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #888; padding: .25rem .75rem; text-align: right; }
+  #stage { font: 16px/1.5 "PII Mono", monospace; width: 40rem; max-width: 100%;
+           visibility: hidden; }
+</style>
+</head>
+<body>
+<h1>Layout time</h1>
+<p id="status">Running...</p>
+<table>
+  <thead><tr><th>Words</th><th>calt on (ms)</th><th>calt off (ms)</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<div id="stage"></div>
+<script>
+  const WORDS = ("please call the office about order 2026 today maya.chen@example.com " +
+    "(416) 555-0199 card 4111 1111 1111 1111 SIN 046 454 286 born March 4, 1986 " +
+    "lives at 12 Oak Street, Apt 4 K1A 0B1 from 192.168.1.10 thanks").split(" ");
+  const SIZES = [50, 100, 500, 1000];
+  const RUNS = 5;
+  const WARM_UP = 10;
+  const stage = document.getElementById("stage");
+  let serial = 0;
+
+  function sample(count) {
+    // A new number first, so that no earlier shaping result can be reused.
+    const words = [String(serial++)];
+    while (words.length < count) words.push(WORDS[words.length % WORDS.length]);
+    return words.join(" ");
+  }
+
+  function time(count, calt) {
+    stage.textContent = "";
+    stage.style.fontFeatureSettings = `"calt" ${calt ? 1 : 0}`;
+    stage.offsetHeight;
+    const node = document.createTextNode(sample(count));
+    const start = performance.now();
+    stage.appendChild(node);
+    stage.offsetHeight; // forces layout
+    return performance.now() - start;
+  }
+
+  const median = (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+
+  async function run() {
+    await document.fonts.load('16px "PII Mono"');
+    if (!document.fonts.check('16px "PII Mono"')) throw new Error("font not loaded");
+    const result = [];
+    for (const words of SIZES) {
+      const on = [], off = [];
+      // An idle processor starts slowly, so the first runs are not counted.
+      for (let i = 0; i < WARM_UP; i++) time(1000, true);
+      for (let i = 0; i < RUNS; i++) {
+        on.push(time(words, true));
+        off.push(time(words, false));
+      }
+      const row = { words, caltOnMs: median(on), caltOffMs: median(off) };
+      result.push(row);
+      const tr = document.getElementById("rows").insertRow();
+      for (const value of [words, row.caltOnMs.toFixed(2), row.caltOffMs.toFixed(2)]) {
+        tr.insertCell().textContent = value;
+      }
+      await new Promise((resolve) => setTimeout(resolve));
+    }
+    stage.textContent = "";
+    window.benchResult = result;
+    document.getElementById("status").textContent = "Done. Median of " + RUNS + " runs.";
+  }
+
+  run().catch((error) => {
+    document.getElementById("status").textContent =
+      "Failed: " + error.message + ". Serve the project folder over HTTP and run the build first.";
+  });
+</script>
+</body>
+</html>

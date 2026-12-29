@@ -1,0 +1,113 @@
+%% group: student_member_id
+%% main: student_id, member_id
+
+%% ---- development half ----
+
+=== student_member_id-01 | half=dev | way=label_before | country=CA
+Hello Professor {{name.last#2}},
+I missed the midterm because I was ill. Student number: {{student_id}}
+Could we talk about a make-up?
+{{name.first}}
+
+=== student_member_id-02 | half=dev | way=label_before | country=US
+TRANSCRIPT REQUEST
+Student ID: {{student_id}}
+Date of birth: {{birth_date}}
+Mail to: {{address}}, {{city}}, {{region}} {{zip}}
+
+=== student_member_id-03 | half=dev | way=label_before | country=CA
+Membership renewal confirmation
+Member #: {{member_id}}
+Paid: {{price}}
+Valid through {{year}}
+
+=== student_member_id-04 | half=dev | way=label_before | country=US
+can u check if my gym freeze went through? member id {{member_id}}
+
+=== student_member_id-05 | half=dev | way=sentence | country=CA
+The library says there are overdue fines on my card, but the membership number on the notice isn't mine; mine is {{member_id}}.
+
+=== student_member_id-06 | half=dev | way=sentence | country=US
+Just put your student ID on the sign-up sheet like I did ({{student_id}}) and the tutoring center will add you to the roster.
+
+=== student_member_id-07 | half=dev | way=form_row | country=CA
+| Student No. | Surname, Given | Advisor |
+|---|---|---|
+| {{student_id}} | {{name.lastfirst}} | {{name.last#2}} |
+
+=== student_member_id-08 | half=dev | way=form_row | country=US
+MEMBER NAME       {{name.upper}}
+MEMBER NUMBER     {{member_id}}
+PHONE ON FILE     {{phone}}
+DUES BALANCE      {{amount}}
+
+=== student_member_id-09 | half=dev | way=key_value | country=US
+{"student_id": "{{student_id}}", "course_fee": "{{price}}", "enrolled_at": "{{date.iso}}"}
+
+=== student_member_id-10 | half=dev | way=key_value | country=CA
+member_id,first_name,email,joined
+{{member_id}},{{name.first}},{{email}},{{date.iso}}
+
+=== student_member_id-11 | half=dev | way=label_after | country=CA
+{{student_id}}
+that's my student number, it's also printed under the photo
+
+=== student_member_id-12 | half=dev | way=no_label | country=US
+{{name}}
+{{member_id}}
+two guests with me tonight
+
+%% ---- test half ----
+
+=== student_member_id-13 | half=test | way=label_before | country=US
+Financial aid hold notice for SID {{student_id}}: a balance of {{amount}} must be cleared before you can register.
+
+=== student_member_id-14 | half=test | way=label_before | country=CA
+Lost card report
+Name on card: {{name}}
+Membership no. {{member_id}}
+Last used: {{date}} at {{time}}
+
+=== student_member_id-15 | half=test | way=label_before | country=CA
+Residence maintenance ticket {{ticket_number}}
+Submitted by: {{name}}, ID# {{student_id}}
+Problem: radiator will not shut off
+
+=== student_member_id-16 | half=test | way=label_before | country=US
+Thanks for visiting! Rewards member: {{member_id}}
+You saved {{price}} today.
+
+=== student_member_id-17 | half=test | way=sentence | country=US
+I tried to book the court online but it keeps telling me that membership {{member_id}} has expired, even though I renewed at the desk.
+
+=== student_member_id-18 | half=test | way=sentence | country=CA
+The registrar needs your student number on anything you send in, so when you email about the deferral mention {{student_id}} in the first line.
+
+=== student_member_id-19 | half=test | way=form_row | country=US
+Roster - lab section
+Name                  Student ID      Email
+{{name}}        {{student_id}}        {{email}}
+
+=== student_member_id-20 | half=test | way=form_row | country=CA
+| Membership ID | {{member_id}} |
+| Branch | {{city}} |
+| Locker | {{model_number}} |
+| Emergency contact | {{name#2}}, {{phone#2}} |
+
+=== student_member_id-21 | half=test | way=key_value | country=CA
+lms.submit user_student_no={{student_id}} file=essay_final late=true client={{version}}
+
+=== student_member_id-22 | half=test | way=key_value | country=US
+{
+  "memberNumber": "{{member_id}}",
+  "tier": "gold",
+  "lastCheckIn": "{{date.iso}}"
+}
+
+=== student_member_id-23 | half=test | way=label_after | country=CA
+{{member_id}}
+(co-op membership number, for the till)
+
+=== student_member_id-24 | half=test | way=no_label | country=US
+ok here it is {{student_id}}
+can you add me to the waitlist now??

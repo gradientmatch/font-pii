@@ -1,0 +1,113 @@
+%% group: bank_us
+%% main: bank_us, bank
+
+%% ---- development half ----
+
+=== bank_us-01 | half=dev | way=label_before | country=US
+Here's my direct deposit info for payroll.
+Routing: {{routing_us}}
+Account: {{bank_us}}
+Type: checking
+
+=== bank_us-02 | half=dev | way=label_before | country=US
+Refund request for order {{order_number}}
+Please wire it back. Acct # {{bank_us}}
+
+=== bank_us-03 | half=dev | way=label_before | country=US
+Your automatic payment of {{price}} is scheduled for {{date}}.
+From account number: {{bank_us}}
+No action is needed.
+
+=== bank_us-04 | half=dev | way=label_before | country=US
+rent goes to my savings now, acct {{bank_us}}, routing is the same as before
+
+=== bank_us-05 | half=dev | way=sentence | country=US
+The deposit bounced because HR still has my closed account, and the checking account you should be using is {{bank_us}}.
+
+=== bank_us-06 | half=dev | way=sentence | country=US
+I noticed a transfer of {{price}} out of account {{bank_us}} on {{date}} that I never authorized, please freeze it.
+
+=== bank_us-07 | half=dev | way=form_row | country=US
+| Payee | Routing no. | Account no. |
+|---|---|---|
+| {{name}} | {{routing_us}} | {{bank_us}} |
+
+=== bank_us-08 | half=dev | way=form_row | country=US
+DEPOSITOR NAME          {{name.upper}}
+SOCIAL SECURITY NO.     {{ssn}}
+BANK ACCOUNT NUMBER     {{bank_us}}
+AMOUNT                  {{amount}}
+
+=== bank_us-09 | half=dev | way=key_value | country=US
+{"ach": {"routing_number": "{{routing_us}}", "account_number": "{{bank_us}}", "amount": "{{price}}"}}
+
+=== bank_us-10 | half=dev | way=key_value | country=US
+vendor,invoice,bank_account,paid_on
+"{{org}}",{{invoice_number}},{{bank_us}},{{date.iso}}
+
+=== bank_us-11 | half=dev | way=label_after | country=US
+{{bank_us}}
+is the account for the security deposit, not the one on the lease
+
+=== bank_us-12 | half=dev | way=no_label | country=US
+venmo's being weird so just send it straight over
+{{routing_us}}
+{{bank_us}}
+
+%% ---- test half ----
+
+=== bank_us-13 | half=test | way=label_before | country=US
+VOID CHECK ATTACHED
+Name: {{name}}
+{{address}}, {{city}}, {{region}} {{zip}}
+Checking Account Number: {{bank_us}}
+
+=== bank_us-14 | half=test | way=label_before | country=US
+Teller note: customer {{name}} requested a stop payment. A/C {{bank_us}}, check for {{price}}.
+
+=== bank_us-15 | half=test | way=label_before | country=US
+Tax return, refund section.
+Depositor account number: {{bank_us}}
+Routing transit number: {{routing_us}}
+
+=== bank_us-16 | half=test | way=label_before | country=US
+Incoming wire instructions
+Beneficiary: {{name}}
+Beneficiary account: {{bank_us}}
+Reference: {{invoice_number}}
+
+=== bank_us-17 | half=test | way=sentence | country=US
+For the child support payments, my lawyer asked you to send them to the bank account {{bank_us}} starting with the next one.
+
+=== bank_us-18 | half=test | way=sentence | country=US
+I set up the joint account this morning, and its number is {{bank_us}} if you want to move your half of the trip money in.
+
+=== bank_us-19 | half=test | way=form_row | country=US
+Acct Number          Statement date     Ending balance
+{{bank_us}}        {{date.slashes}}         {{amount}}
+
+=== bank_us-20 | half=test | way=form_row | country=US
+| Field | Value |
+|---|---|
+| Employee ID | {{employee_id}} |
+| Deposit account | {{bank_us}} |
+| Percent of pay | 100% |
+
+=== bank_us-21 | half=test | way=key_value | country=US
+payout_queued user={{username}} dest_account={{bank_us}} value="{{price}}"
+
+=== bank_us-22 | half=test | way=key_value | country=US
+{
+  "accountHolder": "{{name}}",
+  "accountNumber": "{{bank_us}}",
+  "verified": true
+}
+
+=== bank_us-23 | half=test | way=label_after | country=US
+{{bank_us}}
+(checking account, ask before you pull anything from it)
+
+=== bank_us-24 | half=test | way=no_label | country=US
+here you go, same bank as yours
+{{bank_us}}
+lmk when it lands

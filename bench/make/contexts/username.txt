@@ -1,0 +1,102 @@
+%% group: username
+%% main: username
+
+%% ---- development half ----
+
+=== username-01 | half=dev | way=label_before | country=US
+Your account is ready.
+Username: {{username}}
+We sent a separate message to {{email}} with a link to set your password.
+
+=== username-02 | half=dev | way=label_before | country=CA
+Help desk ticket {{ticket_number}}
+User ID: {{username}}
+Issue: shared drive is not mapping after the update to version {{version}}.
+
+=== username-03 | half=dev | way=label_before | country=US
+add me on the game later, gamertag: {{username}}
+
+=== username-04 | half=dev | way=label_before | country=CA
+Follow the bakery for daily specials! Instagram: {{username.at}}
+
+=== username-05 | half=dev | way=sentence | country=US
+I can't remember if I signed up with my email or a username, but I think it was {{username}} because that's what I use everywhere.
+
+=== username-06 | half=dev | way=sentence | country=CA
+Whoever is logged in as {{username}} on the front desk computer (asset {{model_number}}), please sign out before you go home so the rest of us can get in.
+
+=== username-07 | half=dev | way=form_row | country=US
+| Full name | Login | Role |
+|---|---|---|
+| {{name}} | {{username}} | read only |
+
+=== username-08 | half=dev | way=form_row | country=CA
+NEW ACCOUNT REQUEST
+Employee name        {{name}}
+Preferred username   {{username}}
+Start date           {{date}}
+
+=== username-09 | half=dev | way=key_value | country=US
+{{date.iso}} {{time}} sshd: Failed password for invalid user={{username}} from={{ip}}
+
+=== username-10 | half=dev | way=key_value | country=CA
+{"username": "{{username}}", "email": "{{email}}", "newsletter": true}
+
+=== username-11 | half=dev | way=label_after | country=US
+{{username}}
+^ my screen name on the forum, DM me there
+
+=== username-12 | half=dev | way=no_label | country=CA
+it's {{username.at}}
+the one with the dog picture
+
+%% ---- test half ----
+
+=== username-13 | half=test | way=label_before | country=CA
+Password reset requested
+Account: {{username}}
+If this wasn't you, call us at {{phone}}.
+
+=== username-14 | half=test | way=label_before | country=US
+Ticket {{ticket_number}}: VPN access for the contractor is set up. Logon name: {{username}}. Temp password to follow by text.
+
+=== username-15 | half=test | way=label_before | country=CA
+Order {{order_number}} question from marketplace seller handle {{username.at}}: is the {{model_number}} shade sold with the lamp?
+
+=== username-16 | half=test | way=label_before | country=US
+u/n: {{username}}
+pw: {{password}}
+thats for the streaming account, dont change the profiles
+
+=== username-17 | half=test | way=sentence | country=CA
+The moderator says the user {{username}} has been posting the same ad in every thread since {{time}} this morning.
+
+=== username-18 | half=test | way=sentence | country=US
+Can you give {{username}} edit rights on the repo? She says her login works but every push gets rejected.
+
+=== username-19 | half=test | way=form_row | country=US
+User               Last sign-in       Source IP
+{{username}}       {{date.iso}}       {{ip}}
+
+=== username-20 | half=test | way=form_row | country=CA
+| Field | Value |
+|---|---|
+| sAMAccountName | {{username}} |
+| Display name | {{name.lastfirst}} |
+| Mailbox | {{email}} |
+
+=== username-21 | half=test | way=key_value | country=CA
+DB_HOST=localhost
+DB_USER={{username}}
+DB_PASSWORD={{password}}
+
+=== username-22 | half=test | way=key_value | country=US
+login,plan,seats,monthly
+{{username}},team,small,"{{price}}"
+
+=== username-23 | half=test | way=label_after | country=CA
+{{username}} (that's the user name, all one word, no spaces)
+
+=== username-24 | half=test | way=no_label | country=US
+pretty sure it's {{username}}
+try that one and tell me if it lets you in

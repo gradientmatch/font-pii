@@ -1,0 +1,116 @@
+%% group: ip
+%% main: ip, ipv4, ipv6
+
+%% ---- development half ----
+
+=== ip-01 | half=dev | way=label_before | country=US
+New sign-in to your account
+When: {{date}} at {{time}}
+IP address: {{ip}}
+If this wasn't you, reset your password right away.
+
+=== ip-02 | half=dev | way=label_before | country=CA
+Ticket {{ticket_number}}
+User: {{name}}
+Can't reach the shared drive since this morning. Laptop IP {{ipv4}}, restarted twice already.
+
+=== ip-03 | half=dev | way=label_before | country=US
+Ethernet adapter Ethernet:
+   IPv4 Address. . . . . . . . . . . : {{ipv4}}
+   Link-local IPv6 Address . . . . . : {{ipv6.linklocal}}
+
+=== ip-04 | half=dev | way=label_before | country=CA
+can u whitelist me? my ip is {{ip}}
+
+=== ip-05 | half=dev | way=sentence | country=US
+Our records show that the order was placed from the IP address {{ip}}, which does not match the area of the billing address on file.
+
+=== ip-06 | half=dev | way=sentence | country=CA
+Every few minutes the router log shows someone at {{ipv4}} trying to log in as admin, and it isn't anyone in our house.
+
+=== ip-07 | half=dev | way=form_row | country=US
+| Device | Assigned to | IP address |
+|---|---|---|
+| Front desk PC | {{name#1}} | {{ipv4}} |
+| Label printer ({{model_number}}) | Shipping | {{ipv4}} |
+
+=== ip-08 | half=dev | way=form_row | country=CA
+REMOTE ACCESS REQUEST
+Requested by        {{name.upper}}
+Employee no.        {{employee_id}}
+Home IP address     {{ip}}
+Access needed until {{date}}
+
+=== ip-09 | half=dev | way=key_value | country=US
+{"event": "login_failed", "user": "{{username}}", "client_ip": "{{ip}}", "app_version": "{{version}}"}
+
+=== ip-10 | half=dev | way=key_value | country=CA
+{{date.iso}} {{time}} action=deny src={{ipv4}} dst={{ipv4}} dport=3389 proto=tcp
+
+=== ip-11 | half=dev | way=label_after | country=US
+{{ip}}
+^ that's the IP the what-is-my-address page gave me just now
+
+=== ip-12 | half=dev | way=no_label | country=CA
+tried from home and from my phone hotspot, only the first one works
+{{ipv4}}
+{{ipv4}}
+
+%% ---- test half ----
+
+=== ip-13 | half=test | way=label_before | country=CA
+Unsubscribe confirmation
+Request received from: {{ip}}
+Email removed: {{email}}
+
+=== ip-14 | half=test | way=label_before | country=US
+sshd: Accepted publickey for {{username}} from {{ipv4}} port 52144
+
+=== ip-15 | half=test | way=label_before | country=CA
+DOCUMENT SIGNING CERTIFICATE
+Signer: {{name}} ({{email}})
+Signed: {{date}}
+Signer IP: {{ip}}
+Envelope ref: {{order_number.hard}}
+
+=== ip-16 | half=test | way=label_before | country=US
+For the port forward, point it at the camera box. Static address: {{ipv4}}, gateway stays as it is.
+
+=== ip-17 | half=test | way=sentence | country=CA
+I've blocked the address {{ipv6}} at the firewall, since it sent several thousand requests to the contact form overnight.
+
+=== ip-18 | half=test | way=sentence | country=US
+Hey, the game server moved, so tell the others to connect to {{ipv4}} instead of the old address tonight.
+
+=== ip-19 | half=test | way=form_row | country=US
+Session start   Account          Source address     Bytes sent
+{{time}}        {{username}}        {{ipv4}}     48.2 MB
+
+=== ip-20 | half=test | way=form_row | country=CA
+| Field | Value |
+|---|---|
+| Complainant | {{name}} |
+| Date of incident | {{date}} |
+| Originating IP | {{ip}} |
+| Amount lost | {{price}} |
+
+=== ip-21 | half=test | way=key_value | country=CA
+timestamp,account_email,ip_address,result
+{{date.iso}},{{email#1}},{{ip}},success
+{{date.iso}},{{email#1}},{{ip}},blocked
+
+=== ip-22 | half=test | way=key_value | country=US
+{
+  "remoteAddr": "{{ipv6}}",
+  "path": "/checkout",
+  "status": 502,
+  "build": "{{version.hard}}"
+}
+
+=== ip-23 | half=test | way=label_after | country=CA
+{{ipv6}} (my IPv6, in case the other one is no use to you)
+
+=== ip-24 | half=test | way=no_label | country=US
+ok here's what it says at the top of the screen
+{{ipv4}}
+lmk if you need anything else off it

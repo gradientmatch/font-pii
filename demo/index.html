@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PII Mono demo</title>
+<style>
+  @font-face { font-family: "PII Mono"; src: url("../build/PIIMono.woff2") format("woff2"); }
+  @font-palette-values --dark { font-family: "PII Mono"; base-palette: 1; }
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1a1a1a; --edge: #c8c8c8; --soft: #f4f4f4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16171a; --fg: #ececec; --edge: #45474d; --soft: #222429; }
+    #text { font-palette: --dark; }
+  }
+  body { margin: 0 auto; max-width: 46rem; padding: 2rem 1rem; background: var(--bg);
+         color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+  button { font: inherit; padding: .3rem .9rem; border: 1px solid var(--edge);
+           border-radius: 6px; background: var(--soft); color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  #text { margin: 1rem 0; padding: 1rem; border: 1px solid var(--edge); border-radius: 8px;
+          font: 16px/1.8 "PII Mono", monospace; white-space: pre-wrap;
+          overflow-wrap: break-word; letter-spacing: 0;
+          resize: horizontal; overflow: auto; box-sizing: border-box; max-width: 100%;
+          font-feature-settings: "calt" 1, "ss01" 0; }
+  #text.original { font-feature-settings: "calt" 0, "ss01" 0; }
+  #text.redact { font-feature-settings: "calt" 1, "ss01" 1; }
+  .note { padding: .6rem 1rem; background: var(--soft); border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PII Mono</h1>
+<p>The font alone highlights or masks personal details while the text is drawn.
+No script looks at the text. You can edit it below.</p>
+<p>Emails, phone and card numbers, SSNs, SINs, birth dates, IP and MAC addresses, US and Canadian
+street addresses, postal and ZIP codes, VINs, bank, health, tax and ID numbers, court case
+numbers, logins and passwords are found by exact rules. A date counts as a birth date only behind words such as "born"
+or "DOB", and most numbers only behind a label such as "account number". Personal names are found by a small trained model, so a name
+can be missed and an ordinary word can be taken for one.</p>
+<div role="group" aria-label="View">
+  <button type="button" data-view="original" aria-pressed="false">Original</button>
+  <button type="button" data-view="highlight" aria-pressed="true">Highlight</button>
+  <button type="button" data-view="redact" aria-pressed="false">Redact</button>
+</div>
+<div id="text" contenteditable="plaintext-only" spellcheck="false">All of these details are made up.
+
+Dear Mr. Tremblay,
+Patient: Mary Johnson
+My name is John Smith and I live in Toronto.
+
+Email: maya.chen+x@mail.example.co.uk
+Phone: (416) 555-0199 or +1 604-555-0123
+Abroad: +44 20 7946 0958
+Card: 4111 1111 1111 1111
+SSN: 000-33-1234
+SIN: 046 454 286
+Born: March 4, 1986
+Address: 1420 Maple Street, Apt 4, Ottawa, ON K1P 5G3
+IP: 192.168.1.24
+Office: (416) 555-0199, ext. 22
+Ship to: Columbus, OH 43228
+MAC: 00:1A:2B:3C:4D:5E
+VIN 1HGCM82633A004352, licence plate ABCD 123
+Routing number 021000021, account number 1234-5678-9012
+CVV: 123, PIN 4821
+Employee ID: E4567J
+Username: jsmith, password: Hunter2!
+
+Not matched: 2026-12-24, order 046454286,
+card 4111111111111112.</div>
+<p class="note"><strong>Copying still gives the original text.</strong> Only the drawing changes:
+copy, search, screen readers and page source still hold every detail. This does not remove
+or sanitise any data. Matched text also keeps its length.</p>
+<p>Drag the lower right corner of the box to wrap lines. Each wrapped line is read by itself,
+so the font also masks what looks like half a detail at the start or end of a line, including
+long rows of digits. A detail can still show if it wraps twice or more, breaks inside a group of
+characters, leaves only one group on a line, ends in a few pairs of digits, or is an email broken
+after its second hyphen. A birth date broken behind its cue, an address and a postal code can
+show in part or in full when a line wraps inside them.</p>
+<script>
+  const text = document.getElementById("text");
+  const buttons = document.querySelectorAll("button[data-view]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      text.className = button.dataset.view;
+      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+    });
+  }
+</script>
+</body>
+</html>

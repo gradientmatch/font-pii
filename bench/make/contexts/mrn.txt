@@ -1,0 +1,102 @@
+%% group: mrn
+%% main: mrn
+
+%% ---- development half ----
+
+=== mrn-01 | half=dev | way=label_before | country=US
+DISCHARGE SUMMARY
+Patient: {{name.lastfirst}}
+MRN: {{mrn}}
+DOB: {{birth_date.slashes}}
+Discharged home in stable condition.
+
+=== mrn-02 | half=dev | way=label_before | country=CA
+Paging re the {{time}} admit, chart # {{mrn}}, potassium result is back. Please call the lab.
+
+=== mrn-03 | half=dev | way=label_before | country=US
+The patient portal asks for it, so here: medical record number {{mrn}}. I still can't see last week's results.
+
+=== mrn-04 | half=dev | way=label_before | country=CA
+Specimen label
+{{name.upper}}
+Hosp. no. {{mrn}}
+Drawn {{date.iso}} {{time}}
+
+=== mrn-05 | half=dev | way=sentence | country=US
+Can you merge the two charts, since the one opened in the ER last night under {{mrn}} belongs to the same woman we have been seeing for years?
+
+=== mrn-06 | half=dev | way=sentence | country=CA
+When you phone health records to ask for copies, give them your hospital chart number, which is {{mrn}} according to your wristband.
+
+=== mrn-07 | half=dev | way=form_row | country=US
+| Patient | MRN | Last seen | Code status |
+|---|---|---|---|
+| {{name}} | {{mrn}} | {{time}} | full |
+
+=== mrn-08 | half=dev | way=form_row | country=CA
+UNIT NUMBER        {{mrn}}
+NAME               {{name.lastfirst}}
+ATTENDING          {{title#2}} {{name.last#2}}
+ADMITTED           {{date.dd_mon_yyyy}}
+
+=== mrn-09 | half=dev | way=key_value | country=US
+PID|mrn={{mrn}}|dob={{birth_date.iso}}|msg_version={{version}}
+
+=== mrn-10 | half=dev | way=key_value | country=CA
+{"medicalRecordNumber": "{{mrn}}", "study": "CT abdomen", "accession": "{{order_number.hard}}"}
+
+=== mrn-11 | half=dev | way=label_after | country=US
+{{mrn}}
+(MR number, from the top corner of the after-visit summary)
+
+=== mrn-12 | half=dev | way=no_label | country=US
+{{name.full}} - {{mrn}} - can you sign the order before you leave?
+
+%% ---- test half ----
+
+=== mrn-13 | half=test | way=label_before | country=US
+Records release
+I, {{name.full}}, born {{birth_date}}, authorize {{org}} to send my file.
+Patient ID: {{mrn}}
+Fax to: {{phone}}
+
+=== mrn-14 | half=test | way=label_before | country=CA
+OR slate change: MRN {{mrn}} moved to {{time}}, tell anesthesia.
+
+=== mrn-15 | half=test | way=label_before | country=US
+Your appointment is confirmed for {{date}}.
+Medical Record #: {{mrn}}
+Bring your medication list.
+
+=== mrn-16 | half=test | way=label_before | country=CA
+Imaging CD request. Chart no: {{mrn}}. Fee paid {{price}}, receipt {{invoice_number}}.
+
+=== mrn-17 | half=test | way=sentence | country=US
+The billing office found my payment, but it was posted to a medical record that is not mine; my own record number is {{mrn}}.
+
+=== mrn-18 | half=test | way=sentence | country=CA
+I looked through the whole binder, and the only patient number I can find for Dad at that hospital is {{mrn}}, on an old parking form.
+
+=== mrn-19 | half=test | way=form_row | country=US
+Time     Pt name               MR#          Provider
+{{time}}    {{name.lastfirst}}    {{mrn}}    {{title#2}} {{name.last#2}}
+
+=== mrn-20 | half=test | way=form_row | country=CA
+| Health record number | {{mrn}} |
+| Pump serial | {{part_number}} |
+| Order | {{order_number}} |
+
+=== mrn-21 | half=test | way=key_value | country=US
+encounter_id,patient_mrn,unit,los_days
+{{ticket_number}},{{mrn}},ICU,3
+
+=== mrn-22 | half=test | way=key_value | country=CA
+WARN duplicate_chart mrn="{{mrn}}" user={{username}} workstation={{ipv4}}
+
+=== mrn-23 | half=test | way=label_after | country=US
+{{mrn}} is the chart number. Allergy band was missing again on nights.
+
+=== mrn-24 | half=test | way=no_label | country=CA
+{{mrn}}
+{{name.lastfirst}}
+ready for porter

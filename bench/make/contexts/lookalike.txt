@@ -1,0 +1,254 @@
+%% group: lookalike
+%% main:
+
+%% Contexts with no personal detail: everything here stays visible or is not scored.
+
+%% ---- development half ----
+
+=== lookalike-01 | half=dev | way=none | country=US
+Thanks for your order!
+Order {{order_number}} is on its way. Tracking: {{tracking_number}}
+Total charged: {{price}}
+
+=== lookalike-02 | half=dev | way=none | country=CA
+Release notes {{version}}
+Fixed a crash when exporting files larger than {{measurement.data}}.
+Devices still on {{version.hard}} should update before {{date}}.
+
+=== lookalike-05 | half=dev | way=none | country=US
+Invoice {{invoice_number.hard}}
+Issued {{date}}
+3 x replacement cartridge @ {{price}}
+Shipping {{price}}
+Balance due {{amount}}
+
+=== lookalike-06 | half=dev | way=none | country=CA
+Changelog {{version.hard}} ({{date.iso}})
+- sync no longer stalls on folders over 4 GB
+- dropped support for builds older than {{version.hard}}
+- fixes issue {{ticket_number.hard}}
+
+=== lookalike-07 | half=dev | way=none | country=US
+Banana bread, copied from the {{year}} church cookbook: 2 cups flour, 3/4 cup brown sugar, 3 very ripe bananas. Bake at 350 F for about 55 minutes, until a toothpick comes out clean.
+
+=== lookalike-08 | half=dev | way=none | country=CA
+DEPARTURES
+{{flight_number}}   {{city#1}}   {{time}}   On time
+{{flight_number}}   {{city#2}}   {{time}}   Delayed
+{{flight_number.hard}}   {{city#3}}   {{time}}   Cancelled
+
+=== lookalike-09 | half=dev | way=none | country=US
+| Item | Part no. | Price |
+|---|---|---|
+| Drive belt | {{part_number.hard}} | {{price}} |
+| Idler pulley | {{part_number.hard}} | {{price}} |
+| Blade set | {{part_number.hard}} | {{price}} |
+
+=== lookalike-10 | half=dev | way=none | country=CA
+For sale: chest freezer, model {{model_number.hard}}, 36 in. wide, bought in {{year}}. {{price}} firm, pickup only.
+
+=== lookalike-11 | half=dev | way=none | country=US
+ISBN {{isbn.hard}}
+Hardcover, published {{year}} by {{org}}
+Shelf: local history. 2 copies, 1 on loan until {{date}}.
+
+=== lookalike-12 | half=dev | way=none | country=CA
+{"sku": "{{part_number.hard}}", "upc": "{{upc.hard}}", "qty_on_hand": 48, "unit_cost": "{{price}}", "last_count": "{{date.iso}}"}
+
+=== lookalike-13 | half=dev | way=none | country=US
+step 4/9 compile ok (38.2s)
+artifact size 212 MB
+tagging image {{version.hard}}
+{{time}} BUILD FAILED, see job {{ticket_number.hard}}
+
+=== lookalike-14 | half=dev | way=none | country=CA
+Your package is out for delivery. Tracking number {{tracking_number.hard}}. No signature needed.
+
+=== lookalike-15 | half=dev | way=none | country=US
+Final from last night: home side 4, visitors 2. Attendance 4,118, puck drop {{time}}. That makes it the best start since the {{year_range}} season.
+
+=== lookalike-16 | half=dev | way=none | country=CA
+Reference for your gift card balance inquiry: {{card_like_number.hard}}
+Remaining balance: {{amount}}
+
+=== lookalike-17 | half=dev | way=none | country=US
+hey can you reorder the {{part_number.hard}} gaskets, we're down to like 5
+
+=== lookalike-18 | half=dev | way=none | country=CA
+Train {{flight_number.hard}} to {{city}} departs {{time}} from platform 7. Checked bags close 30 minutes before. Fare from {{price}}.
+
+=== lookalike-19 | half=dev | way=none | country=US
+PRICE LIST effective {{date}}
+Mulch, per yard .......... {{price}}
+Topsoil, per yard ........ {{price}}
+Delivery within 15 miles ... {{price}}
+
+=== lookalike-20 | half=dev | way=none | country=CA
+RMA {{ticket_number.hard}} approved. Write the number on the outside of the box and ship the unit ({{model_number.hard}}) back within 14 days.
+
+=== lookalike-21 | half=dev | way=none | country=US
+Software update available: {{version.hard}}
+Size 1.8 GB. Keep your device plugged in.
+
+=== lookalike-22 | half=dev | way=none | country=CA
+category,title,isbn,year,price
+cookbook,weeknight suppers,{{isbn.hard}},{{year}},"{{price}}"
+travel,northern rail trips,{{isbn.hard}},{{year}},"{{price}}"
+
+=== lookalike-23 | half=dev | way=none | country=US
+Lot {{part_number.hard}}, best before {{date}}. If your jar carries this lot code, return it to the store for a refund of {{price}}.
+
+=== lookalike-24 | half=dev | way=none | country=CA
+PO {{order_number.hard}} from {{org}}: 200 units, net 30. Expected at the warehouse {{date}}.
+
+=== lookalike-25 | half=dev | way=none | country=US
+The {{year}} annual report puts revenue at {{amount}}, up from {{amount}} the year before. Filed by {{org}}, EIN {{ein}}.
+
+=== lookalike-26 | half=dev | way=none | country=CA
+RECEIPT
+{{org}}
+GST/HST No. {{business_number}}
+{{upc.hard}}  office chair    {{price}}
+{{upc.hard}}  desk lamp       {{price}}
+TOTAL                    {{price}}
+
+=== lookalike-27 | half=dev | way=none | country=US
+Full specs are at {{url}} . Rated load 500 lb, cable length 25 ft, model {{model_number.hard}}.
+
+=== lookalike-28 | half=dev | way=none | country=CA
+Error {{card_like_number.hard}} while importing row 3118. Nothing was saved. Retry after {{time}}.
+
+=== lookalike-29 | half=dev | way=none | country=US
+Season schedule posted! First practice {{date}} at {{time}}, registration fee {{price}}, jerseys order form code {{order_number.hard}}.
+
+=== lookalike-30 | half=dev | way=none | country=CA
+work order {{invoice_number.hard}} closed, replaced pump seal {{part_number.hard}}, torqued to spec, unit back in service {{time}}
+
+=== lookalike-31 | half=dev | way=none | country=US
+Call number 971.303 MAR
+Barcode {{card_like_number.hard}}
+Status: checked in {{date}}
+
+=== lookalike-32 | half=dev | way=none | country=CA
+Thanks for shopping with us. Your confirmation is {{order_number.hard}} and the parcel should reach {{city}}, {{region}} by {{date}}.
+
+%% ---- test half ----
+
+=== lookalike-03 | half=test | way=none | country=CA
+Flight {{flight_number}} is now boarding at {{time}}. Carry-on bags may weigh up to {{measurement.weight}}.
+
+=== lookalike-04 | half=test | way=none | country=US
+sku,description,list_price,years_made
+{{part_number}},replacement filter,"{{price}}",{{year_range}}
+{{part_number}},door seal,"{{price}}",{{year_range}}
+
+=== lookalike-33 | half=test | way=none | country=US
+Gate change: {{flight_number.hard}} now departs from C14. Boarding {{time.hard}}.
+
+=== lookalike-34 | half=test | way=none | country=CA
+PACKING SLIP
+Shipment {{tracking_number.hard}}
+Line  SKU               Qty
+1     {{part_number.hard}}       12
+2     {{part_number.hard}}       4
+Gross weight 18.6 kg
+
+=== lookalike-35 | half=test | way=none | country=US
+what's new in {{version.hard}}: dark mode, faster search, and the export button finally works on tablets
+
+=== lookalike-36 | half=test | way=none | country=CA
+Butter tarts (makes 24), from the {{org}} bake sale binder. Chill the dough, roll to 3 mm, fill each shell two thirds full with the syrup mixture, and pull them at 425 F when the first bubble shows.
+
+=== lookalike-37 | half=test | way=none | country=US
+Credit memo {{invoice_number.hard}} has been applied against invoice {{invoice_number.hard}}. New balance: {{amount}}.
+
+=== lookalike-38 | half=test | way=none | country=CA
+RESULTS 10K open
+pos  bib    time
+1    214    38:52
+2    87     39:10
+Course record set in {{year}} still stands.
+
+=== lookalike-39 | half=test | way=none | country=US
+{
+  "release": "{{version.hard}}",
+  "commit_count": 57,
+  "bundle_size": "486 kB",
+  "ticket": "{{ticket_number.hard}}"
+}
+
+=== lookalike-40 | half=test | way=none | country=CA
+Now in stock: {{model_number.hard}} snow blower, clearing width 24 inches, {{price}} plus tax. Dealer flyer good until {{date}}.
+
+=== lookalike-41 | half=test | way=none | country=US
+Your case number is {{ticket_number.hard}}. An agent usually replies within two business days.
+
+=== lookalike-42 | half=test | way=none | country=CA
+Hold ready for pickup: one item, ISBN {{isbn.hard}}. We will keep it at the front desk until {{date}}.
+
+=== lookalike-43 | half=test | way=none | country=US
+upc,desc,pack,case_price
+{{upc.hard}},sparkling water lime,12,"{{price}}"
+{{upc.hard}},sparkling water plain,12,"{{price}}"
+
+=== lookalike-44 | half=test | way=none | country=CA
+ferry's running late, the {{time}} sailing now leaves at {{time}}
+
+=== lookalike-45 | half=test | way=none | country=US
+Estimate {{order_number.hard}}: tear off and reshingle, about 22 squares of roof. Labor {{amount}}, materials {{amount}}. Good for 30 days.
+
+=== lookalike-46 | half=test | way=none | country=CA
+warning: package lib-render pinned at {{version.hard}}, latest is {{version.hard}}
+tests: 412 passed, 2 skipped
+done at {{time}}
+
+=== lookalike-47 | half=test | way=none | country=US
+Replacement filter for units made {{year_range}}. Fits {{model_number.hard}} and {{model_number.hard}}. Does not fit earlier cabinets.
+
+=== lookalike-48 | half=test | way=none | country=CA
+Auction catalogue, lot 88: oak sideboard, circa {{year}}, {{measurement.size}} long. Opening bid {{price}}.
+
+=== lookalike-49 | half=test | way=none | country=US
+Parcel {{tracking_number.hard}} left the {{city}} sorting facility at {{time}} and is on schedule.
+
+=== lookalike-50 | half=test | way=none | country=CA
+| Route | Trip | Departs | Fare |
+|---|---|---|---|
+| {{city#1}} to {{city#2}} | {{flight_number}} | {{time}} | {{price}} |
+| {{city#2}} to {{city#1}} | {{flight_number.hard}} | {{time}} | {{price}} |
+
+=== lookalike-51 | half=test | way=none | country=US
+Test print code {{card_like_number.hard}} came out fine. Ink level low, order cartridge {{part_number.hard}}.
+
+=== lookalike-52 | half=test | way=none | country=CA
+We could not match your payment of {{amount}} to an invoice. Please reply with the invoice number, for example {{invoice_number.hard}}.
+
+=== lookalike-53 | half=test | way=none | country=US
+Box score: 7th inning rally, 9 hits, final 6 to 5. Tickets for the {{date}} rematch start at {{price}} at {{url}} .
+
+=== lookalike-54 | half=test | way=none | country=CA
+Item {{part_number.hard}} is discontinued. The substitute is {{part_number.hard}}, same thread size, {{price}} each or {{price}} per box of 50.
+
+=== lookalike-55 | half=test | way=none | country=US
+kernel {{version.hard}} installed, reboot required. freed 640 MB of old packages
+
+=== lookalike-56 | half=test | way=none | country=CA
+Catalogue entry
+Title: Rivers of the north
+Publisher: {{org}}, {{year}}
+ISBN: {{isbn.hard}}
+Pages: 318
+Replacement cost: {{price}}
+
+=== lookalike-57 | half=test | way=none | country=US
+Order {{order_number.hard}} could not be completed: the promo ended {{date}}. Your cart total is now {{price}}.
+
+=== lookalike-58 | half=test | way=none | country=CA
+Serving size 30 g. Lot {{part_number.hard}}. Packed by {{org}} on {{date.iso}}.
+
+=== lookalike-59 | half=test | way=none | country=US
+MAINTENANCE NOTICE
+The booking system will be down {{date}} starting {{time}}, for about two hours, while we move to version {{version.hard}}. Reference {{ticket_number.hard}}.
+
+=== lookalike-60 | half=test | way=none | country=CA
+Bid package {{part_number.hard}} closes {{date}}. Submit sealed, quoting business number {{business_number}} of the issuing office.

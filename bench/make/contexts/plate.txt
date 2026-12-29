@@ -1,0 +1,115 @@
+%% group: plate
+%% main: plate, plate_us, plate_ca
+
+%% ---- development half ----
+
+=== plate-01 | half=dev | way=label_before | country=US
+Visitor parking pass request
+Name: {{name}}
+License plate: {{plate}}
+Date of visit: {{date}}
+
+=== plate-02 | half=dev | way=label_before | country=CA
+Hi, I'm parked in the back lot for the appointment at {{time}}. Plate is {{plate}}, silver hatchback.
+
+=== plate-03 | half=dev | way=label_before | country=US
+PARKING CITATION {{ticket_number}}
+Plate: {{plate#1}}   State: {{plate_region#1}}
+Violation: expired meter
+Amount due: {{price}}
+
+=== plate-04 | half=dev | way=label_before | country=CA
+Toll statement
+Licence plate number: {{plate}}
+Trips this period: 6
+Balance: {{amount}}
+
+=== plate-05 | half=dev | way=sentence | country=US
+Somebody backed into my car in the garage and drove off, but a neighbor wrote down the plate, {{plate}}, before they got to the exit.
+
+=== plate-06 | half=dev | way=sentence | country=CA
+I just renewed online and need to know if the sticker for plate {{plate}} will come to my old place or the new one.
+
+=== plate-07 | half=dev | way=form_row | country=US
+| Resident | Stall | Vehicle tag |
+|---|---|---|
+| {{name#1}} | 14 | {{plate}} |
+| {{name#2}} | 27 | {{plate}} |
+
+=== plate-08 | half=dev | way=form_row | country=CA
+COLLISION REPORT
+                    Vehicle 1            Vehicle 2
+Driver              {{name#1}}          {{name#2}}
+Plate               {{plate#1}}          {{plate#2}}
+
+=== plate-09 | half=dev | way=key_value | country=US
+camera=gate2 plate={{plate}} confidence=0.94 time={{time}}
+
+=== plate-10 | half=dev | way=key_value | country=CA
+{"booking": "{{order_number}}", "licensePlate": "{{plate}}", "checkIn": "{{date.iso}}", "rate": "{{price}}"}
+
+=== plate-11 | half=dev | way=label_after | country=US
+{{plate}}
+^ plate on the van that's blocking the loading dock
+
+=== plate-12 | half=dev | way=no_label | country=CA
+grey minivan, lights left on
+{{plate}}
+whoever it is pls go check
+
+%% ---- test half ----
+
+=== plate-13 | half=test | way=label_before | country=CA
+Valet ticket {{ticket_number}}
+Lic. plate: {{plate}}
+Dropped off: {{time}}
+Guest phone: {{phone}}
+
+=== plate-14 | half=test | way=label_before | country=US
+Rental return
+Renter: {{name}}
+Tag # {{plate}}
+Fuel charge: {{price}}
+
+=== plate-15 | half=test | way=label_before | country=CA
+FYI for the gate list, contractor's truck, plate no. {{plate}}. He'll be here until {{date}}.
+
+=== plate-16 | half=test | way=label_before | country=US
+update my account pls, got new plates: {{plate}}
+
+=== plate-17 | half=test | way=sentence | country=CA
+The ticket says my car was on {{address}} at {{time}}, but the plate in the photo is not {{plate}}, which is the one on my vehicle.
+
+=== plate-18 | half=test | way=sentence | country=US
+If you see a blue sedan with the plates {{plate}} in the pickup line, that's my sister collecting the kids for me today.
+
+=== plate-19 | half=test | way=form_row | country=US
+Permit      Holder                Plate        Expires
+{{part_number}}    {{name.lastfirst}}    {{plate}}    {{date.iso}}
+
+=== plate-20 | half=test | way=form_row | country=CA
+| Field | Answer |
+|---|---|
+| Applicant | {{name}} |
+| Driver's licence | {{licence#1}} |
+| Licence plate | {{plate}} |
+| Year of vehicle | {{year}} |
+
+=== plate-21 | half=test | way=key_value | country=CA
+plate,province,entry,exit
+{{plate#1}},{{plate_region#1}},{{time}},{{time}}
+
+=== plate-22 | half=test | way=key_value | country=US
+{
+  "policy": "{{invoice_number.hard}}",
+  "registration_plate": "{{plate}}",
+  "annual_premium": "{{amount}}"
+}
+
+=== plate-23 | half=test | way=label_after | country=US
+{{plate}} - my plate number, for the EZ pass people
+
+=== plate-24 | half=test | way=no_label | country=CA
+was it you who hit the post??
+{{plate}}
+saw it on the doorbell camera

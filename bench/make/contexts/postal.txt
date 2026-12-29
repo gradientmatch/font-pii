@@ -1,0 +1,109 @@
+%% group: postal
+%% main: postal, zip, postal_ca
+
+%% ---- development half ----
+
+=== postal-01 | half=dev | way=label_before | country=US
+The checkout keeps rejecting my card.
+Billing ZIP: {{zip}}
+Can you see what you have on your end?
+
+=== postal-02 | half=dev | way=label_before | country=CA
+Postal Code: {{postal_ca}}
+Showing delivery options and fees for your area.
+
+=== postal-03 | half=dev | way=label_before | country=US
+Store locator request
+zip code {{zip}}
+radius {{measurement.distance}}
+
+=== postal-04 | half=dev | way=label_before | country=CA
+Quote request from {{name}}
+Postal: {{postal_ca}}
+Square footage to be confirmed on site. Budget around {{price}}.
+
+=== postal-05 | half=dev | way=sentence | country=US
+I typed in our zip, {{zip}}, and the site says you don't install there, but my neighbor had it done by your crew last summer.
+
+=== postal-06 | half=dev | way=sentence | country=CA
+The parcel went to the wrong depot because someone keyed my postal code as {{postal_ca#2}} when it should be {{postal_ca#1}}.
+
+=== postal-07 | half=dev | way=form_row | country=US
+| Full name | ZIP | Plan |
+|---|---|---|
+| {{name}} | {{zip}} | Silver |
+
+=== postal-08 | half=dev | way=form_row | country=CA
+APPLICANT NAME       {{name.upper}}
+DATE OF BIRTH        {{birth_date.iso}}
+POSTAL CODE          {{postal_ca}}
+HOUSEHOLD INCOME     {{amount}}
+
+=== postal-09 | half=dev | way=key_value | country=US
+{"session": "{{order_number.hard}}", "zip": "{{zip}}", "cart_total": "{{price}}"}
+
+=== postal-10 | half=dev | way=key_value | country=CA
+lead_id,first_name,postal_code,source
+{{customer_id}},{{name.first}},{{postal_ca}},webform
+
+=== postal-11 | half=dev | way=label_after | country=US
+{{zip}}
+<- my zip, in case the tax is calculated off that
+
+=== postal-12 | half=dev | way=no_label | country=CA
+{{postal_ca}}
+do you deliver out this far?
+
+%% ---- test half ----
+
+=== postal-13 | half=test | way=label_before | country=US
+For verification I'll need a couple of things.
+Name on account: {{name}}
+ZIP Code: {{zip}}
+
+=== postal-14 | half=test | way=label_before | country=CA
+new pc is {{postal_ca}}, everything else on the account stays the same
+
+=== postal-15 | half=test | way=label_before | country=US
+RATE QUOTE {{invoice_number}}
+Origin ZIP: {{zip#1}}
+Destination ZIP: {{zip#2}}
+Weight: {{measurement.weight}}
+
+=== postal-16 | half=test | way=label_before | country=CA
+Forward sortation problem on {{tracking_number}}.
+Destination postal code: {{postal_ca}}
+Held at facility since {{date}}.
+
+=== postal-17 | half=test | way=sentence | country=US
+Our school district boundary changed this year, and families with the zip code {{zip}} now have to register at the other building.
+
+=== postal-18 | half=test | way=sentence | country=CA
+When the gas pump asked for the digits of my postal code I wasn't sure what to do, since mine is {{postal_ca}} and it has letters in it.
+
+=== postal-19 | half=test | way=form_row | country=US
+Member ID        Last name         Zip code
+{{member_id}}        {{name.last}}        {{zip}}
+
+=== postal-20 | half=test | way=form_row | country=CA
+| Your city | {{city}} |
+| Your postal code | {{postal_ca}} |
+| Email for the newsletter | {{email}} |
+
+=== postal-21 | half=test | way=key_value | country=US
+GET /api/rates postalCode={{zip}} items=3 client={{version}} from={{ip}}
+
+=== postal-22 | half=test | way=key_value | country=CA
+{
+  "riding_lookup": {
+    "postalCode": "{{postal_ca}}",
+    "queried": "{{date.iso}}"
+  }
+}
+
+=== postal-23 | half=test | way=label_after | country=US
+{{zip}}
+is the zip you asked for, the P.O. box is at a different one.
+
+=== postal-24 | half=test | way=no_label | country=CA
+{{city}} {{region}}  {{postal_ca}}

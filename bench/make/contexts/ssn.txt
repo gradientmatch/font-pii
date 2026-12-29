@@ -1,0 +1,114 @@
+%% group: ssn
+%% main: ssn
+
+%% ---- development half ----
+
+=== ssn-01 | half=dev | way=label_before | country=US
+EMPLOYEE CHANGE FORM
+Name: {{name}}
+SSN: {{ssn}}
+New filing status effective {{date.slashes}}
+
+=== ssn-02 | half=dev | way=label_before | country=US
+hey its me from the night shift, HR says my w2 has the wrong number. my social is {{ssn}} can u fix it
+
+=== ssn-03 | half=dev | way=label_before | country=US
+Credit application received.
+Applicant SS#: {{ssn}}
+Monthly rent: {{price}}
+Time at current address: 3 yrs
+
+=== ssn-04 | half=dev | way=label_before | country=US
+Please verify the following before we release the transcript. Social Security Number: {{ssn}} / Student ID: {{student_id}}
+
+=== ssn-05 | half=dev | way=sentence | country=US
+I called the Social Security office twice and they insist the number on my card is {{ssn}}, so the payroll system must have a typo.
+
+=== ssn-06 | half=dev | way=sentence | country=US
+When you add my spouse to the dental plan, the social is {{ssn}} and the birthday is {{birth_date.short}}, in case the form asks for both.
+
+=== ssn-07 | half=dev | way=form_row | country=US
+| Dependent | Relationship | Social Security No. |
+|---|---|---|
+| {{name}} | child | {{ssn}} |
+
+=== ssn-08 | half=dev | way=form_row | country=US
+a  Employee's social security number    {{ssn}}
+b  Employer identification number       {{ein}}
+1  Wages, tips, other compensation      {{amount}}
+2  Federal income tax withheld          {{amount#2}}
+
+=== ssn-09 | half=dev | way=key_value | country=US
+{"applicant_id": "{{customer_id}}", "ssn": "{{ssn}}", "credit_pull": "soft", "requested": "{{amount}}"}
+
+=== ssn-10 | half=dev | way=key_value | country=US
+emp_no,last,first,ssn,hire_date
+{{employee_id}},{{name.last}},{{name.first}},{{ssn}},{{date.iso}}
+
+=== ssn-11 | half=dev | way=label_after | country=US
+{{ssn}}
+^^ that's the SSN for the background check. delete this once you've got it
+
+=== ssn-12 | half=dev | way=no_label | country=US
+ok here it is, don't forward it
+{{ssn}}
+
+%% ---- test half ----
+
+=== ssn-13 | half=test | way=label_before | country=US
+PATIENT REGISTRATION (cont.)
+Soc. Sec. #: {{ssn}}
+Marital status: single
+Preferred pharmacy: {{org}}
+
+=== ssn-14 | half=test | way=label_before | country=US
+Case {{ticket_number}}: caller reports a fraudulent account opened in their name. SSN on file {{ssn}}. Fraud alert placed {{date.short}}.
+
+=== ssn-15 | half=test | way=label_before | country=US
+Mom, for the FAFSA you need my social: {{ssn}}. Due {{date}}!!
+
+=== ssn-16 | half=test | way=label_before | country=US
+TAXPAYER  {{name.upper}}
+SOC SEC NO  {{ssn}}
+TAX YEAR  {{year}}
+REFUND  {{amount}}
+
+=== ssn-17 | half=test | way=sentence | country=US
+The landlord wants my social security number before running the screening, which is why I wrote {{ssn}} at the bottom of the application.
+
+=== ssn-18 | half=test | way=sentence | country=US
+After the divorce I changed my last name at the Social Security office, but the number {{ssn}} stayed the same, so use it to match my old records.
+
+=== ssn-19 | half=test | way=form_row | country=US
+Claimant                 SSN            Week ending     Benefit
+{{name.lastfirst}}     {{ssn}}    {{date.slashes}}    {{price}}
+
+=== ssn-20 | half=test | way=form_row | country=US
+| Item | Response |
+| --- | --- |
+| Veteran's full name | {{name.middle}} |
+| Social security number | {{ssn}} |
+| Date of birth | {{birth_date.mon_day_year}} |
+| Claim reference | {{card_like_number}} |
+
+=== ssn-21 | half=test | way=key_value | country=US
+2 records failed validation
+ssn={{ssn}} error=NAME_MISMATCH batch={{order_number.hard}} attempt=2
+
+=== ssn-22 | half=test | way=key_value | country=US
+{
+  "borrower": {
+    "fullName": "{{name}}",
+    "socialSecurityNumber": "{{ssn}}",
+    "phone": "{{phone}}"
+  }
+}
+
+=== ssn-23 | half=test | way=label_after | country=US
+Number you asked about:
+{{ssn}} (my social, the card itself is in the safe)
+
+=== ssn-24 | half=test | way=no_label | country=US
+{{name}}
+{{ssn}}
+can you run it again when you get a sec

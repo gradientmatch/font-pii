@@ -1,0 +1,118 @@
+%% group: name
+%% main: name
+
+%% ---- development half ----
+
+=== name-01 | half=dev | way=label_before | country=US
+Dear {{title}} {{name.last}},
+Your refill is ready at our {{city}} location. Please bring a photo ID.
+
+=== name-02 | half=dev | way=label_before | country=CA
+Attn: {{name}}
+{{org}}
+{{address}}
+{{city}}, {{region}} {{postal}}
+
+=== name-03 | half=dev | way=label_before | country=US
+hey {{name.first}} can you cover my shift {{date}}? i'll owe you one
+
+=== name-04 | half=dev | way=label_before | country=CA
+Ticket {{ticket_number}}
+Reported by: {{name}}
+Assigned to: {{name#2}}
+Summary: printer on 3rd floor prints blank pages since the update to {{version}}
+
+=== name-05 | half=dev | way=sentence | country=US
+When I phoned about the invoice, a very patient person called {{name.first}} walked me through the whole thing and waived the {{price}} late fee.
+
+=== name-06 | half=dev | way=sentence | country=CA
+Just a heads up that {{name.full}} will be taking over your file while I'm on leave, and {{name.first#2}} from our front desk can book you in.
+
+=== name-07 | half=dev | way=form_row | country=US
+| Attendee | Role | RSVP |
+|---|---|---|
+| {{name}} | Chair | yes |
+| {{name#2}} | Treasurer | regrets |
+| {{name#3}} | Member at large | yes |
+
+=== name-08 | half=dev | way=form_row | country=CA
+CARDHOLDER        {{name.upper}}
+CARD              {{card}}
+TRANSACTION       {{order_number}}
+AMOUNT            {{price}}
+
+=== name-09 | half=dev | way=key_value | country=US
+{"ship_to": "{{name}}", "gift_note_from": "{{name.first#2}}", "tracking": "{{tracking_number}}"}
+
+=== name-10 | half=dev | way=key_value | country=CA
+last_name,first_name,unit,balance
+{{name.last}},{{name.first}},204,"{{amount}}"
+{{name.last#2}},{{name.first#2}},311,"{{amount#2}}"
+
+=== name-11 | half=dev | way=label_after | country=US
+x______________________
+{{name}}
+Signature of parent or guardian
+
+=== name-12 | half=dev | way=no_label | country=CA
+{{name}}
+{{name#2}}
+{{name#3}}
+all confirmed for {{time}}
+
+%% ---- test half ----
+
+=== name-13 | half=test | way=label_before | country=US
+ED TRIAGE  {{time}}
+Pt: {{name.lastfirst}}   MRN {{mrn}}
+c/o dizziness, BP rechecked after 15 min
+
+=== name-14 | half=test | way=label_before | country=CA
+Minutes of the strata council
+Present: {{name}}, {{name#2}}, {{name#3}}
+Absent: {{name#4}}
+
+=== name-15 | half=test | way=label_before | country=US
+Good afternoon {{name.first}},
+Thanks for your order {{order_number}}. It ships {{date}}.
+
+=== name-16 | half=test | way=label_before | country=CA
+Emergency contact: {{name}} (sister), {{phone}}
+
+=== name-17 | half=test | way=sentence | country=US
+My neighbor {{name.chat}} signed for the package by mistake, so it's probably sitting on their porch and not mine.
+
+=== name-18 | half=test | way=sentence | country=CA
+I spoke with {{title}} {{name.last}} at the branch yesterday, who said the hold would be lifted once {{name.first#2}} brings in the second piece of ID.
+
+=== name-19 | half=test | way=form_row | country=US
+Seat   Passenger name         Flight
+22A    {{name.lastfirst}}       {{flight_number#1}}
+22B    {{name.lastfirst#2}}       {{flight_number#1}}
+
+=== name-20 | half=test | way=form_row | country=CA
+| Field | Details |
+| --- | --- |
+| Landlord | {{name}} |
+| Tenant | {{name#2}} |
+| Rental unit | {{address}} |
+| Monthly rent | {{price}} |
+
+=== name-21 | half=test | way=key_value | country=US
+login_ok user_display="{{name}}" email={{email}} ip={{ip}}
+
+=== name-22 | half=test | way=key_value | country=CA
+{
+  "author": "{{name.initial}}",
+  "reviewers": ["{{name#2}}", "{{name#3}}"],
+  "release": "{{version}}"
+}
+
+=== name-23 | half=test | way=label_after | country=US
+{{name}}
+Customer Success Lead, {{org}}
+{{phone}} | {{email}}
+
+=== name-24 | half=test | way=no_label | country=CA
+{{name.chat}}
+left the blue folder in the boardroom

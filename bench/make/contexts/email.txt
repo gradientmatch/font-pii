@@ -1,0 +1,110 @@
+%% group: email
+%% main: email
+
+%% ---- development half ----
+
+=== email-01 | half=dev | way=label_before | country=US
+Thanks for calling. Send the photos of the damage to my email: {{email}}
+
+=== email-02 | half=dev | way=label_before | country=CA
+Parent/Guardian: {{name}}
+Courriel / E-mail: {{email}}
+Child's grade: 4
+
+=== email-03 | half=dev | way=label_before | country=US
+From: {{name.full#1}} <{{email#1}}>
+To: {{email#2}}
+Subject: Re: invoice {{invoice_number}}
+
+Paid this morning, {{price}}. Let me know once it shows.
+
+=== email-04 | half=dev | way=label_before | country=CA
+e-transfer sent to this email {{email}}, security answer is what we talked about
+
+=== email-05 | half=dev | way=sentence | country=US
+I never got the reset link, so please check that the email on my account is {{email}} and not my old school one.
+
+=== email-06 | half=dev | way=sentence | country=CA
+If you want the minutes before Thursday, just email {{name.first}} at {{email}} and ask nicely.
+
+=== email-07 | half=dev | way=form_row | country=US
+| Volunteer | Email | Shift |
+|---|---|---|
+| {{name}} | {{email}} | {{time}} |
+
+=== email-08 | half=dev | way=form_row | country=CA
+BILL TO          {{name}}
+STREET           {{address}}
+CITY             {{city}} {{region}} {{postal}}
+E-MAIL           {{email}}
+ORDER            {{order_number}}
+
+=== email-09 | half=dev | way=key_value | country=US
+{"event": "newsletter.unsubscribe", "email": "{{email}}", "ip": "{{ipv4}}"}
+
+=== email-10 | half=dev | way=key_value | country=CA
+ticket,requester_email,priority
+{{ticket_number}},{{email}},low
+
+=== email-11 | half=dev | way=label_after | country=US
+{{email}}
+^ my personal email, the work one gets shut off Friday
+
+=== email-12 | half=dev | way=no_label | country=CA
+{{name.full}}
+{{org}}
+{{email}}
+{{phone}}
+
+%% ---- test half ----
+
+=== email-13 | half=test | way=label_before | country=CA
+Auto-reply: I am on leave until {{date}}. For anything urgent, contact: {{email}}
+
+=== email-14 | half=test | way=label_before | country=US
+Job application received
+Applicant: {{name}}
+Email address: {{email}}
+Desired pay: {{amount}}
+
+=== email-15 | half=test | way=label_before | country=CA
+new e-mail for the strata list: {{email}} (drop the old one pls)
+
+=== email-16 | half=test | way=label_before | country=US
+Order {{order_number}} shipped.
+Tracking: {{tracking_number}}
+Confirmation sent to: {{email}}
+
+=== email-17 | half=test | way=sentence | country=CA
+The landlord insists he emailed the notice, but nothing from him ever reached {{email}}, not even in junk.
+
+=== email-18 | half=test | way=sentence | country=US
+Whoever has been signing up for things with my email address, {{email}}, please stop, I am getting receipts for {{price}} orders I never made.
+
+=== email-19 | half=test | way=form_row | country=CA
+Family              Contact e-mail                 Paid
+{{name.last}}           {{email}}       {{price}}
+
+=== email-20 | half=test | way=form_row | country=US
+| Reporter | {{name}} |
+| Reply address | {{email}} |
+| App version | {{version}} |
+
+=== email-21 | half=test | way=key_value | country=US
+smtp status=bounced rcpt={{email}} code=550 attempts=3
+
+=== email-22 | half=test | way=key_value | country=CA
+{
+  "attendee": {
+    "displayName": "{{name}}",
+    "mail": "{{email}}"
+  },
+  "rsvp": "yes"
+}
+
+=== email-23 | half=test | way=label_after | country=US
+{{email}} - best email for me, I hardly pick up the phone.
+
+=== email-24 | half=test | way=no_label | country=CA
+{{email}}
+got the lawn mower if you still want it

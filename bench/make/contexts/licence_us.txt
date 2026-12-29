@@ -1,0 +1,114 @@
+%% group: licence_us
+%% main: licence, licence_us
+
+%% ---- development half ----
+
+=== licence_us-01 | half=dev | way=label_before | country=US
+Rental counter note
+Renter: {{name}}
+DL#: {{licence}}
+State: {{licence_region}}
+Daily rate {{price}}, returned with 3/4 tank
+
+=== licence_us-02 | half=dev | way=label_before | country=US
+Officer's notes: stopped a silver sedan, plate {{plate}}. Operator license no. {{licence}}. Verbal warning given.
+
+=== licence_us-03 | half=dev | way=label_before | country=US
+here's my drivers license number for the test drive: {{licence}}
+
+=== licence_us-04 | half=dev | way=label_before | country=US
+AUTO QUOTE {{order_number}}
+Primary driver DOB: {{birth_date.adult.slashes}}
+License Number: {{licence}}
+Est. premium: {{price}} / 6 mo
+
+=== licence_us-05 | half=dev | way=sentence | country=US
+The pharmacy scanned my driver's license for the cold medicine and the receipt printed {{licence}} right on it, which seems like a lot to put on paper.
+
+=== licence_us-06 | half=dev | way=sentence | country=US
+I moved last year and got a new license, so the number you should have for me now is {{licence}}.
+
+=== licence_us-07 | half=dev | way=form_row | country=US
+| Driver | License # | State | Expires |
+|---|---|---|---|
+| {{name}} | {{licence}} | {{licence_region}} | {{date.slashes}} |
+
+=== licence_us-08 | half=dev | way=form_row | country=US
+INSURED             {{name.upper}}
+MAILING ADDRESS     {{address}}
+DRIVER LICENSE NO   {{licence}}
+VIN                 {{vin}}
+
+=== licence_us-09 | half=dev | way=key_value | country=US
+{"driver_id": "{{employee_id}}", "dl_number": "{{licence}}", "dl_state": "{{licence_region}}", "mvr_status": "clear"}
+
+=== licence_us-10 | half=dev | way=key_value | country=US
+event=id_scan type=DL number={{licence}} result=pass register=4 ts={{time}}
+
+=== licence_us-11 | half=dev | way=label_after | country=US
+{{licence}}
+Driver's license (front of card)
+
+=== licence_us-12 | half=dev | way=no_label | country=US
+you asked so
+{{licence}}
+{{name.first}}
+
+%% ---- test half ----
+
+=== licence_us-13 | half=test | way=label_before | country=US
+ACCIDENT EXCHANGE INFO
+Other driver: {{name}}
+Phone: {{phone}}
+DLN: {{licence}}
+Plate: {{plate}}
+
+=== licence_us-14 | half=test | way=label_before | country=US
+Fleet onboarding, truck {{model_number}}: CDL {{licence}}, medical card good through {{date.mon_day_year}}.
+
+=== licence_us-15 | half=test | way=label_before | country=US
+Court clerk, please note my license number: {{licence}}. Citation {{ticket_number}}.
+
+=== licence_us-16 | half=test | way=label_before | country=US
+4d LIC# {{licence}}
+3 DOB {{birth_date.adult.slashes}}
+4b EXP {{date.slashes}}
+
+=== licence_us-17 | half=test | way=sentence | country=US
+The DMV website keeps telling me that license {{licence}} is not eligible for online renewal, even though I have no tickets.
+
+=== licence_us-18 | half=test | way=sentence | country=US
+Since you're adding my teenager to the policy, the learner's permit came in yesterday and the number on it is {{licence}}.
+
+=== licence_us-19 | half=test | way=form_row | country=US
+Volunteer              DL number        Van
+{{name.lastfirst}}       {{licence}}     {{plate}}
+
+=== licence_us-20 | half=test | way=form_row | country=US
+| Question | Answer |
+| --- | --- |
+| Do you hold a valid license? | Yes |
+| License number | {{licence}} |
+| Issuing state | {{licence_region}} |
+| Available from | {{date.slashes}} |
+
+=== licence_us-21 | half=test | way=key_value | country=US
+name,dl_state,dl_no,points
+{{name}},{{licence_region}},{{licence}},2
+
+=== licence_us-22 | half=test | way=key_value | country=US
+{
+  "renter": {
+    "email": "{{email}}",
+    "driversLicense": "{{licence}}"
+  },
+  "reservation": "{{order_number.hard}}"
+}
+
+=== licence_us-23 | half=test | way=label_after | country=US
+{{licence}} <- my DL, sorry for the blurry pic earlier
+
+=== licence_us-24 | half=test | way=no_label | country=US
+{{name}}
+{{licence}}
+picking up at {{time}}
