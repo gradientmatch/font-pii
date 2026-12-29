@@ -9,6 +9,11 @@ so it works wherever a text engine applies them.
 It is made for business and legal documents in English from the US and Canada: contracts,
 letters, forms, court documents and business messages.
 
+[![A made-up letter set in PII Mono, with every personal detail highlighted](media/pii-mono-demo.png)](media/pii-mono-demo.mp4)
+
+The picture is a frame of a 15-second video (`media/pii-mono-demo.mp4`), drawn by the font itself;
+`media/record.mjs` makes it again.
+
 > **This is not redaction.** The font changes only how text is drawn. Copy and paste, search,
 > screen readers and the page source still give the original text, and a PDF made from the page
 > can keep it too. Use it to see what a document holds, or to keep details off a screen. Details
