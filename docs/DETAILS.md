@@ -750,8 +750,8 @@ The font's rule table has outgrown what fontTools writes by itself: see "Font" i
 | Chromium, 1,000 words of the demo's paragraph, median of 31 | 16.4 ms | 17.8 ms |
 | Chromium, 1,000 bare numbers of up to seven digits, median of 11 | 0.22 s | 0.23 s |
 
-1,372 bytes are left under the limit of 200,000 (1,464 since the font's name lost the word
-"Prototype": 198,536 bytes). About 1,400 bytes of the round keep the font
+1,372 bytes are left under the limit of 200,000 (1,728 in the released build, whose name and
+version entries differ: 198,272 bytes). About 1,400 bytes of the round keep the font
 equal to the reference on one kind of made-up line (an extension glued to a toll-free number with
 more text glued to it, `800-555-0142ext42X@`); a round that needs room can take them back at the
 price of one more known difference.

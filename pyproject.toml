@@ -1,6 +1,6 @@
 [project]
 name = "font-pii"
-version = "0.0.1"
+version = "0.1.0"
 description = "A font that highlights or masks personal details using OpenType rules only"
 requires-python = ">=3.12"
 license = "Apache-2.0"

@@ -2,7 +2,7 @@
 
 **PII Mono** is a monospace font that highlights or blocks out personal details while text is
 drawn: names, e-mail addresses, phone numbers, payment cards, SSNs and SINs, street addresses,
-birth dates, account, health, tax and ID numbers, and more. It is one WOFF2 file of 198,536 bytes.
+birth dates, account, health, tax and ID numbers, and more. It is one WOFF2 file of 198,272 bytes.
 There is no script, no server and no model to run: the detector is the font's own OpenType rules,
 so it works wherever a text engine applies them.
 

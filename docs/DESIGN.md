@@ -270,5 +270,5 @@ compared. A build that needs no setting in Word is idea 19 of `docs/IDEAS.md`.
   addresses and postal codes may bring it to at most 166,000, and those for ZIP codes, labelled
   numbers, vehicles and devices to at most 191,000, with the name model of that time. The step for
   initials adds under 2,100 bytes, its exception included. Since Round 10 of `docs/DETAILS.md`
-  the file has 198,536 bytes, so 1,464 are left. Names are described in
+  the file has 198,272 bytes, so 1,728 are left. Names are described in
   `docs/NAMES.md`.

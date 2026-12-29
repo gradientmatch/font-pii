@@ -16,7 +16,7 @@ pretty_name: PII Mono
 
 A monospace font that highlights or blocks out personal details while text is drawn: names,
 e-mail addresses, phone numbers, payment cards, SSNs and SINs, street addresses, birth dates,
-account, health, tax and ID numbers, and more. One WOFF2 file of 198,536 bytes. It has no
+account, health, tax and ID numbers, and more. One WOFF2 file of 198,272 bytes. It has no
 weights to load and nothing to run: the detector is the font's own OpenType rules, among them a
 small trained name model compiled into lookups. Made for business and legal documents in English
 from the US and Canada.
