@@ -52,7 +52,7 @@ Mean over seven public sets of business and legal documents, the font as drawn:
 | GLiNER PII small (Knowledgator), core kinds | 77.7 | 78.6 | 11.4 |
 | GLiNER PII (NVIDIA), core kinds | 90.8 | 89.1 | 6.0 |
 
-The source repository has the benchmark's rule book, every table, the limits, the build and the
+The source repository, [gradientmatch/font-pii](https://github.com/gradientmatch/font-pii), has the benchmark's rule book, every table, the limits, the build and the
 credits for the data the name model was learned from.
 
 ## Limits, in short
